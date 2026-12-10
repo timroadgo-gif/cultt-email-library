@@ -1,0 +1,48 @@
+{
+  "id": "sell-asc-multi",
+  "name": "АСЦ: продавец не забрал несколько лотов",
+  "description": "Продавцу: несколько лотов сняты с продажи и ждут на складе, нужно забрать.",
+  "category": "sell",
+  "categoryLabel": "Продажа лотов",
+  "status": "draft",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Статус продажи Chrome Hearts Dagger 30170439, Chrome Hearts Dagger\n      30170439, Chrome Hearts Dagger 30170439, Chrome Hearts Dagger 30170439",
+  "preheader": "К сожалению, вы не забрали лоты",
+  "utmSource": "unisender_service",
+  "source": "emails/sell/ASC/Sell_ASC_Multi.tsx",
+  "html": "out/sell/ASC/Sell_ASC_Multi.html",
+  "variables": [],
+  "preview": {
+    "subject": "Статус продажи Chrome Hearts Dagger 30170439, Chrome Hearts Dagger\n      30170439, Chrome Hearts Dagger 30170439, Chrome Hearts Dagger 30170439",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-5174",
+  "audit": {
+    "status": "new",
+    "frame": "готовим к возврату 4 лота / 2 лота / 3 лота",
+    "changes": [
+      "Новое письмо по макету: каркас v2 без баннера подписки и без плашки «Отслеживайте…»"
+    ],
+    "open": [
+      "Три фрейма макета (2, 3 и 4 лота) — один шаблон: сетка LotGrid в две колонки, нечётный последний лот по центру. В библиотеке показан вариант с 4 лотами; варианты 2 и 3 проверены рендером в verify:visual не отдельно.",
+      "Прехедер в макете не указан и подзаголовка нет — временно «К сожалению, вы не забрали лоты».",
+      "Тема и прехедер в макете не указаны: тема — как у АСЦ-346 («Статус продажи … №…»), прехедер — подзаголовок письма.",
+      "Название лота, номер заявки, даты, суммы и карточка лота — образцы из макета, переменные не определены (как в АСЦ-346). Фото лота — образец IMAGES.product.",
+      "Телефон в футере макета +7 499 992 80 47, в футере библиотеки +7 499 653-89-57 (общий футер не менялся).",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «готовим к возврату 4 лота / 2 лота / 3 лота»"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "recovery-password",
+  "name": "Восстановление пароля",
+  "description": "Пользователь запросил смену пароля на сайте.",
+  "category": "common",
+  "categoryLabel": "Аккаунт и сервис",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Восстановление пароля",
+  "preheader": "Восстановление пароля",
+  "utmSource": "unisender_service",
+  "source": "emails/common/RecoveryPassword.tsx",
+  "html": "out/common/RecoveryPassword.html",
+  "variables": [],
+  "preview": {
+    "subject": "Восстановление пароля",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-2317",
+  "audit": {
+    "status": "updated",
+    "frame": "Восстановление пароля",
+    "changes": [
+      "Каркас v2: баннер подписки на гайд, копирайт «2025», строка «Отписаться от рассылки можно по ссылке.»"
+    ],
+    "open": [
+      "Имя, адрес почты и ссылка кнопки по-прежнему образцы («ССЫЛКА»), переменные не определены.",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [
+    "Имя «Анна», адрес почты и ссылка «ССЫЛКА» захардкожены как образец — не переменные."
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Приведено к макету Figma «Восстановление пароля»"
+    }
+  ]
+}

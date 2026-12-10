@@ -1,0 +1,36 @@
+{
+  "id": "push-sellers-chat",
+  "name": "Ответ в чате поддержки продавца",
+  "description": "Продавцу: ответили в чате поддержки на сайте, продолжить переписку можно на странице продавца или в «Мои продажи».",
+  "category": "common",
+  "categoryLabel": "Аккаунт и сервис",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "{ИМЯ}, что думаете?",
+  "preheader": "Ждем ваш ответ в чате",
+  "utmSource": "usedesk_service",
+  "source": "emails/common/PushSellersChat.tsx",
+  "html": "out/common/PushSellersChat.html",
+  "variables": [],
+  "preview": {
+    "subject": "{ИМЯ}, что думаете?",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": null,
+  "audit": {
+    "status": "unchanged",
+    "changes": [],
+    "open": [
+      "В предоставленных досках Figma макета этого письма нет — оставлено без изменений (каркас v1)."
+    ]
+  },
+  "notes": [
+    "Тема содержит плейсхолдер {ИМЯ} в одинарных скобках — не синтаксис {{...}}, подставляется вручную или не подставляется."
+  ],
+  "changelog": []
+}

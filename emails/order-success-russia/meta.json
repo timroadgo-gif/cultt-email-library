@@ -1,0 +1,55 @@
+{
+  "id": "order-success-russia",
+  "name": "Заказ оформлен: Доставка по России",
+  "description": "Покупателю после оформления заказа с доставкой по России: трек-номер и детали заказа.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "draft",
+  "trigger": "Оформление заказа с доставкой по России транспортной компанией (по названию фрейма).",
+  "subject": "Ваш заказ №{{lead.id}} успешно оформлен",
+  "preheader": "Детали заказа внутри письма",
+  "utmSource": "unisender_service",
+  "source": "emails/order/Order_Success_Russia.tsx",
+  "html": "out/order/Order_Success_Russia.html",
+  "variables": [
+    {
+      "tag": "{{lead.id}}",
+      "key": "lead.id",
+      "description": "Номер сделки: номер заказа или заявки на продажу",
+      "sample": "30170439",
+      "source": "amoCRM"
+    }
+  ],
+  "preview": {
+    "subject": "Ваш заказ №30170439 успешно оформлен",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/success.jpg",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-666",
+  "audit": {
+    "status": "new",
+    "frame": "Доставка по России",
+    "changes": [
+      "Новое письмо по макету: текст варианта доставки + детали заказа, каркас v2"
+    ],
+    "open": [
+      "Событие-триггер и система отправки не подтверждены: utm_source unisender_service взят по аналогии с «Заказ оформлен: доставка по Москве».",
+      "Чек захардкожен образцом; в макете «Вариант доставки» — «Самовывоз» (образец).",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Доставка по России»"
+    }
+  ]
+}

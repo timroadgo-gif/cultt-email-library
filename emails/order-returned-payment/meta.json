@@ -1,0 +1,34 @@
+{
+  "id": "order-returned-payment",
+  "name": "Деньги за возврат перечислены",
+  "description": "Покупателю: средства за возврат отправлены на карту.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Мы перечислили денежные средства по возврату в THE CULTT",
+  "preheader": "Спасибо за ожидание!",
+  "utmSource": "amo_service",
+  "source": "emails/order/Order_Returned_Payment.tsx",
+  "html": "out/order/Order_Returned_Payment.html",
+  "variables": [],
+  "preview": {
+    "subject": "Мы перечислили денежные средства по возврату в THE CULTT",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": null,
+  "audit": {
+    "status": "unchanged",
+    "changes": [],
+    "open": [
+      "В предоставленных досках Figma макета этого письма нет — оставлено без изменений (каркас v1)."
+    ]
+  },
+  "notes": [],
+  "changelog": []
+}

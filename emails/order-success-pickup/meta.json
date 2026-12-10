@@ -1,0 +1,57 @@
+{
+  "id": "order-success-pickup",
+  "name": "Заказ оформлен: Самовывоз",
+  "description": "Покупателю после оформления заказа с самовывозом: адрес и график выдачи, условия возврата, детали заказа.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "draft",
+  "trigger": "Оформление заказа со способом получения «Самовывоз» (по названию фрейма).",
+  "subject": "Ваш заказ №{{lead.id}} успешно оформлен",
+  "preheader": "Детали заказа внутри письма",
+  "utmSource": "unisender_service",
+  "source": "emails/order/Order_Success_Pickup.tsx",
+  "html": "out/order/Order_Success_Pickup.html",
+  "variables": [
+    {
+      "tag": "{{lead.id}}",
+      "key": "lead.id",
+      "description": "Номер сделки: номер заказа или заявки на продажу",
+      "sample": "30170439",
+      "source": "amoCRM"
+    }
+  ],
+  "preview": {
+    "subject": "Ваш заказ №30170439 успешно оформлен",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/success.jpg",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-666",
+  "audit": {
+    "status": "new",
+    "frame": "Самовывоз",
+    "changes": [
+      "Новое письмо по макету: текст варианта доставки + детали заказа, каркас v2"
+    ],
+    "open": [
+      "Событие-триггер и система отправки не подтверждены: utm_source unisender_service взят по аналогии с «Заказ оформлен: доставка по Москве».",
+      "Чек захардкожен образцом; в макете «Вариант доставки» — «Самовывоз» (образец).",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe).",
+      "Адрес самовывоза в макете — Трубная 25 стр 3; в письме «Заказ готов к выдаче в офисе» — Петровский бульвар, д.5 стр.1. Нужна сверка актуального адреса.",
+      "Фраза «Мы отправим ваш заказ в течение 48 часов» перенесена из макета как есть — для самовывоза её смысл стоит подтвердить."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Самовывоз»"
+    }
+  ]
+}

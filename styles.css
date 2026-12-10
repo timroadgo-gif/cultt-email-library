@@ -54,6 +54,13 @@ h3 { font-size: 15px; margin: 0 0 8px; }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.error { background: var(--error-bg); color: var(--error); }
 .badge.accent { background: var(--accent-soft); color: var(--accent); }
+.badge.new { background: #e3eefc; color: #1d4f91; }
+.badge.upd { background: #fbf0dc; color: #8a5a00; }
+.downloads { margin-bottom: 20px; }
+.downloads h3 { margin-top: 0; }
+.dl-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.dl { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; text-decoration: none; color: inherit; background: #fff; }
+.dl:hover { border-color: var(--accent); }
 .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--text); white-space: nowrap; }
 .btn:hover { border-color: #c9c9c3; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }

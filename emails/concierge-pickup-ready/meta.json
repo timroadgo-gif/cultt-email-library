@@ -1,0 +1,46 @@
+{
+  "id": "concierge-pickup-ready",
+  "name": "Консьерж: заказ готов к самовывозу",
+  "description": "Клиенту консьерж-сервиса: лот готов к выдаче в бутике.",
+  "category": "concierge",
+  "categoryLabel": "Консьерж-сервис",
+  "status": "draft",
+  "trigger": "Консьерж-заказ с самовывозом готов к выдаче (по названию фрейма).",
+  "subject": "[Имя], ждем вас",
+  "preheader": "За заказом с консьерж-сервисом",
+  "utmSource": "amo_service",
+  "source": "emails/concierge/Concierge_Pickup_Ready.tsx",
+  "html": "out/concierge/Concierge_Pickup_Ready.html",
+  "variables": [],
+  "preview": {
+    "subject": "[Имя], ждем вас",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-5537",
+  "audit": {
+    "status": "new",
+    "frame": "Письмо №4 (Заказ самовывозом)",
+    "changes": [
+      "Новое письмо по макету, футер консьерж-рассылки"
+    ],
+    "open": [
+      "«[Имя]» — подстановка имени из макета, тег не определён (placeholder-pending).",
+      "График бутика в макете — 11:00–22:00, в письме «Заказ готов к выдаче в бутике» — 11:00–21:00. Нужна сверка.",
+      "Футер консьерж-рассылки реализован без мокапа iPhone, бейджа App Store (вместо него текстовая кнопка) и декоративного логотипа внизу — ассетов нет.",
+      "Не определены адреса: «Культ сумок» (Telegram), App Store, «здесь» (отписка) — #pending:*.",
+      "Система отправки не подтверждена: utm_source amo_service выбран условно.",
+      "Телефон в футере макета +7 499 992 80 47 отличается от футера остальных писем (+7 499 653-89-57)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Письмо №4 (Заказ самовывозом)»"
+    }
+  ]
+}

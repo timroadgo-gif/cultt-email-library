@@ -1,0 +1,42 @@
+{
+  "id": "order-returned",
+  "name": "Заявка на возврат принята",
+  "description": "Покупателю: инструкция, как отправить возврат.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Ваша заявка на возврат принята",
+  "preheader": "Пожалуйста, отправьте лоты в течение 2 дней",
+  "utmSource": "amo_service",
+  "source": "emails/order/Order_Returned.tsx",
+  "html": "out/order/Order_Returned.html",
+  "variables": [
+    {
+      "tag": "{{lead.id}}",
+      "key": "lead.id",
+      "description": "Номер сделки: номер заказа или заявки на продажу",
+      "sample": "30170439",
+      "source": "amoCRM"
+    }
+  ],
+  "preview": {
+    "subject": "Ваша заявка на возврат принята",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": null,
+  "audit": {
+    "status": "unchanged",
+    "changes": [],
+    "open": [
+      "В предоставленных досках Figma макета этого письма нет — оставлено без изменений (каркас v1)."
+    ]
+  },
+  "notes": [],
+  "changelog": []
+}

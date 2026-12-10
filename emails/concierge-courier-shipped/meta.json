@@ -1,0 +1,44 @@
+{
+  "id": "concierge-courier-shipped",
+  "name": "Консьерж: передан курьеру",
+  "description": "Клиенту консьерж-сервиса: лот передан курьерской службе.",
+  "category": "concierge",
+  "categoryLabel": "Консьерж-сервис",
+  "status": "draft",
+  "trigger": "Консьерж-заказ передан курьеру (по названию фрейма).",
+  "subject": "Ваша мечта почти у двери",
+  "preheader": "Лот передан в доставку. Курьер скоро свяжется",
+  "utmSource": "amo_service",
+  "source": "emails/concierge/Concierge_Courier_Shipped.tsx",
+  "html": "out/concierge/Concierge_Courier_Shipped.html",
+  "variables": [],
+  "preview": {
+    "subject": "Ваша мечта почти у двери",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-5537",
+  "audit": {
+    "status": "new",
+    "frame": "Письмо №5 (Заказ отправлен курьером)",
+    "changes": [
+      "Новое письмо по макету, футер консьерж-рассылки"
+    ],
+    "open": [
+      "Футер консьерж-рассылки реализован без мокапа iPhone, бейджа App Store (вместо него текстовая кнопка) и декоративного логотипа внизу — ассетов нет.",
+      "Не определены адреса: «Культ сумок» (Telegram), App Store, «здесь» (отписка) — #pending:*.",
+      "Система отправки не подтверждена: utm_source amo_service выбран условно.",
+      "Телефон в футере макета +7 499 992 80 47 отличается от футера остальных писем (+7 499 653-89-57)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Письмо №5 (Заказ отправлен курьером)»"
+    }
+  ]
+}

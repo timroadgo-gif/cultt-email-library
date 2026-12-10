@@ -1,9 +1,9 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210101717";
+const BUILD = "20261210105516";
 const app = document.getElementById("app");
-const state = { data: null, q: "", cat: "all" };
+const state = { data: null, q: "", cat: "all", audit: "all" };
 
 /* ---------- helpers ---------- */
 function h(tag, attrs, ...children) {
@@ -51,6 +51,29 @@ async function copyText(text) {
   }
 }
 const statusBadge = (s) => h("span", { class: "badge " + (s === "production" ? "ok" : s === "draft" ? "accent" : "") }, { production: "production", draft: "черновик", legacy: "не используется" }[s] || s);
+const AUDIT = {
+  new: ["Новое", "new"],
+  updated: ["Обновлено", "upd"],
+  unchanged: ["Без изменений", ""],
+  blocked: ["Заблокировано", "error"],
+};
+const auditStatus = (e) => (e.audit && e.audit.status) || "unchanged";
+const auditBadge = (e) => {
+  const [label, cls] = AUDIT[auditStatus(e)] || [auditStatus(e), ""];
+  return h("span", { class: "badge " + cls, title: "Аудит по макетам Figma" + (e.audit && e.audit.frame ? ": «" + e.audit.frame + "»" : "") }, label);
+};
+/* Постоянная прямая ссылка на письмо: /emails/<id>/ (страница-переход на карточку, работает при обновлении и пересылке) */
+const directUrl = (id) => new URL("emails/" + encodeURIComponent(id) + "/", location.href.split("#")[0]).href;
+function downloadsPanel(compact) {
+  const d = state.data.downloads || [];
+  if (!d.length) return null;
+  return h("div", { class: "panel pad downloads" },
+    h("h3", null, "Скачать пакеты для разработчиков"),
+    compact ? null : h("p", { class: "small muted" }, "Каждый ZIP собран из того же источника и тем же рендером, что и превью: исходники писем (.tsx), production-HTML, текстовые версии, паспорта писем (*.meta.json), общие компоненты и токены (shared/), картинки (assets/), словарь переменных (VARIABLES.md), инструкция по интеграции (README.md) и манифест изменений (CHANGES.md, manifest.json)."),
+    h("div", { class: "dl-list" }, d.map((p) => h("a", { class: "dl", href: p.href + "?v=" + BUILD, download: p.file },
+      h("b", null, p.title), h("span", { class: "small muted" }, plural(p.count, "письмо", "письма", "писем") + " · " + kb(p.bytes) + " · " + p.file),
+      compact ? null : h("span", { class: "small" }, p.description)))));
+}
 function checkBadge(e) {
   const err = e.checks.errors.length, own = e.checks.own, inh = e.checks.inherited;
   if (err) return h("span", { class: "badge error", title: "Ошибки проверки" }, "✕ " + plural(err, "ошибка", "ошибки", "ошибок"));
@@ -107,6 +130,7 @@ function route() {
   if (section === "components") return renderComponents();
   if (section === "variables") return renderVariables();
   if (section === "checks") return renderChecks();
+  if (section === "downloads") return renderDownloads();
   return renderLibrary();
 }
 
@@ -123,10 +147,10 @@ function renderLibrary() {
   const catButtons = [];
 
   const draw = () => {
-    const list = data.emails.filter((e) => (state.cat === "all" || e.category === state.cat) && matches(e, state.q));
+    const list = data.emails.filter((e) => (state.cat === "all" || e.category === state.cat) && (state.audit === "all" || auditStatus(e) === state.audit) && matches(e, state.q));
     count.textContent = plural(list.length, "письмо", "письма", "писем") + (state.q ? " по запросу «" + state.q + "»" : "");
     grid.replaceChildren(...(list.length ? list.map(card) : [h("div", { class: "empty" }, "Ничего не найдено. Попробуйте другое слово или категорию.")]));
-    catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+    catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat ? b.dataset.cat === state.cat : b.dataset.audit === state.audit)));
   };
 
   const cats = [{ key: "all", label: "Все письма", count: data.emails.length }, ...data.categories];
@@ -142,12 +166,22 @@ function renderLibrary() {
         catButtons.push(b);
         return b;
       })),
+    h("div", { class: "cats", role: "group", "aria-label": "Аудит по Figma" },
+      h("div", { class: "small muted", style: "margin:12px 0 4px" }, "Аудит по макетам Figma"),
+      [["all", "Все статусы"], ...Object.entries(AUDIT).map(([k, [label]]) => [k, label])].map(([key, label]) => {
+        const n = key === "all" ? data.emails.length : data.emails.filter((e) => auditStatus(e) === key).length;
+        if (!n && key !== "all") return null;
+        const b = h("button", { type: "button", "data-audit": key, onclick: () => { state.audit = key; draw(); } }, h("span", null, label), h("span", { class: "badge" }, n));
+        catButtons.push(b);
+        return b;
+      })),
     h("p", { class: "small muted" }, "Письма регистрируются автоматически из папки emails/. Как добавить письмо — docs/agent-workflow.md."),
   );
 
   app.append(
     h("h1", null, "Библиотека писем"),
     h("p", { class: "lead" }, "Все транзакционные письма THE CULTT из единого реестра: превью на десктопе и мобильном, тема и прехедер, production-HTML для копирования, результаты автоматических проверок."),
+    downloadsPanel(true),
     h("div", { class: "library" }, sidebar, h("section", null, count, grid)),
   );
   draw();
@@ -163,7 +197,7 @@ function card(e) {
       h("div", { class: "card-cat" }, e.categoryLabel + (e.group ? " · " + e.group : "")),
       h("div", { class: "card-name" }, e.name),
       h("div", { class: "card-subject" }, e.subjectPreview),
-      h("div", { class: "card-meta" }, statusBadge(e.status), checkBadge(e), e.variables.length ? h("span", { class: "badge accent" }, "{{ }} " + e.variables.length) : null),
+      h("div", { class: "card-meta" }, auditBadge(e), statusBadge(e.status), checkBadge(e), e.variables.length ? h("span", { class: "badge accent" }, "{{ }} " + e.variables.length) : null),
     ));
 }
 
@@ -182,6 +216,7 @@ function renderEmail(id, params) {
       h("h1", null, e.name),
       h("p", { class: "lead", style: "margin:0" }, e.description),
       h("div", { class: "tags" },
+        auditBadge(e),
         statusBadge(e.status),
         h("span", { class: "badge" }, e.categoryLabel + (e.group ? " · " + e.group : "")),
         h("span", { class: "badge mono" }, e.id),
@@ -237,11 +272,12 @@ function renderEmail(id, params) {
       h("button", { class: "btn primary", type: "button", onclick: copyHtml }, "Копировать HTML"),
       h("a", { class: "btn", href: emailUrl(e.id, "production.html"), download: e.id + ".html" }, "Скачать .html"),
       h("a", { class: "btn", href: emailUrl(e.id, file), target: "_blank", rel: "noopener" }, "Открыть отдельно ↗"),
+      h("button", { class: "btn", type: "button", title: directUrl(e.id), onclick: async () => { await copyText(directUrl(e.id)); toast("Прямая ссылка скопирована"); } }, "Ссылка на письмо"),
     );
 
-    const tabList = [["preview", "Превью"], ["html", "HTML"], ["text", "Текстовая версия"], ["vars", "Переменные"], ["checks", "Проверки"], ["notes", "Заметки"]];
+    const tabList = [["preview", "Превью"], ["audit", "Figma и паспорт"], ["html", "HTML"], ["text", "Текстовая версия"], ["vars", "Переменные"], ["checks", "Проверки"], ["notes", "Заметки"]];
     tabs.replaceChildren(...tabList.map(([key, text]) => h("button", { role: "tab", type: "button", "aria-selected": String(tab === key), onclick: () => update("tab", key) },
-      text, key === "checks" && (e.checks.errors.length || e.checks.warnings.length) ? " · " + (e.checks.errors.length + e.checks.warnings.length) : "", key === "notes" && e.notes.length ? " · " + e.notes.length : "")));
+      text, key === "audit" && e.audit && e.audit.open && e.audit.open.length ? " · " + e.audit.open.length + " ?" : "", key === "checks" && (e.checks.errors.length || e.checks.warnings.length) ? " · " + (e.checks.errors.length + e.checks.warnings.length) : "", key === "notes" && e.notes.length ? " · " + e.notes.length : "")));
 
     body.replaceChildren();
     if (tab === "preview") {
@@ -253,6 +289,29 @@ function renderEmail(id, params) {
           ? "Ширина 375 px (iPhone). В письме нет медиазапросов: раскладка тянется по ширине; меню шапки требует ≥376 px — на 375 px переполнение 1 px, на 360 px — 16 px."
           : "Ширина окна 800 px, письмо — 600 px по центру. Рендер браузера (Chromium/Safari) ≈ Apple Mail; Gmail и Outlook могут отличаться — см. «Проверки»."),
       );
+    } else if (tab === "audit") {
+      const a = e.audit || { status: "unchanged" };
+      body.append(h("div", { class: "cols" },
+        h("div", { class: "panel pad" },
+          h("h3", null, "Паспорт письма"),
+          h("dl", { class: "kv" },
+            h("dt", null, "id"), h("dd", { class: "mono" }, e.id),
+            h("dt", null, "Категория"), h("dd", null, e.categoryLabel + (e.group ? " · " + e.group : "")),
+            h("dt", null, "Триггер"), h("dd", null, e.trigger || h("span", { class: "muted" }, "не определён по доступным источникам")),
+            h("dt", null, "Тема"), h("dd", null, e.subject),
+            h("dt", null, "Прехедер"), h("dd", null, e.preheaderIntended || h("span", { class: "muted" }, "не задан")),
+            h("dt", null, "Статус"), h("dd", null, statusBadge(e.status), " ", auditBadge(e)),
+            h("dt", null, "Figma"), h("dd", null, e.figma ? h("a", { href: e.figma, target: "_blank", rel: "noopener" }, a.frame ? "«" + a.frame + "» ↗" : "доска ↗") : h("span", { class: "muted" }, "макета нет")),
+            h("dt", null, "Картинки"), h("dd", null, plural((e.assets || []).length, "файл", "файла", "файлов")),
+            h("dt", null, "Прямая ссылка"), h("dd", null, h("a", { href: directUrl(e.id) }, directUrl(e.id))),
+            h("dt", null, "meta.json"), h("dd", null, h("a", { href: emailUrl(e.id, "meta.json"), target: "_blank", rel: "noopener" }, "открыть ↗")))),
+        h("div", { class: "panel pad" },
+          h("h3", null, "Изменения по макету"),
+          a.changes && a.changes.length ? h("ul", null, a.changes.map((c) => h("li", null, c))) : h("p", { class: "muted" }, a.status === "unchanged" ? "Без изменений." : "—"),
+          h("h3", null, "Открытые вопросы"),
+          a.open && a.open.length ? h("ul", null, a.open.map((c) => h("li", null, c))) : h("p", { class: "muted" }, "Нет."),
+          h("h3", null, "История"),
+          e.changelog && e.changelog.length ? h("ul", null, e.changelog.map((c) => h("li", null, h("span", { class: "mono" }, c.date), " — ", c.summary))) : h("p", { class: "muted" }, "Записей нет."))));
     } else if (tab === "html") {
       const pre = h("pre", { class: "code" }, "Загрузка…");
       body.append(h("p", { class: "small muted" }, "Production-HTML с мердж-тегами — именно его копирует кнопка «Копировать HTML». Сгенерирован из ", h("span", { class: "mono" }, e.file), " (", h("span", { class: "mono" }, e.outFile), ")."), pre);
@@ -285,6 +344,7 @@ function renderEmail(id, params) {
           h("dl", { class: "kv" },
             h("dt", null, "Исходник"), h("dd", { class: "mono" }, e.file),
             h("dt", null, "Production-HTML"), h("dd", { class: "mono" }, e.outFile),
+            h("dt", null, "Паспорт"), h("dd", null, h("a", { href: emailUrl(e.id, "meta.json"), target: "_blank", rel: "noopener" }, "emails/" + e.id + "/meta.json")),
             h("dt", null, "Снапшот"), h("dd", { class: "mono" }, "tests/snapshots/" + e.id + ".html"),
             h("dt", null, "Figma"), h("dd", null, e.figma ? h("a", { href: e.figma, target: "_blank", rel: "noopener" }, e.figma) : "не задан (meta.figma)"))),
       ));
@@ -328,6 +388,16 @@ function renderEmailChecks(e) {
 }
 
 /* ---------- Токены ---------- */
+function renderDownloads() {
+  document.title = "Скачать — письма THE CULTT";
+  const counts = Object.keys(AUDIT).map((k) => [k, state.data.emails.filter((e) => auditStatus(e) === k).length]).filter(([, n]) => n);
+  app.append(
+    h("h1", null, "Скачать"),
+    h("p", { class: "lead" }, "ZIP-пакеты сервисных писем для разработчиков. Аудит по макетам Figma: " + counts.map(([k, n]) => AUDIT[k][0].toLowerCase() + " — " + n).join(", ") + "."),
+    downloadsPanel(false),
+  );
+}
+
 function renderTokens() {
   const t = state.data.tokens;
   app.append(

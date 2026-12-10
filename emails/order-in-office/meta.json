@@ -1,0 +1,59 @@
+{
+  "id": "order-in-office",
+  "name": "Заказ готов к выдаче в офисе",
+  "description": "Покупателю: заказ ждёт в офисе на Петровском бульваре, 5с1.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Ваш заказ №{{lead.id}} готов к выдаче",
+  "preheader": "Заберите его в офисе THE CULTT",
+  "utmSource": "amo_service",
+  "source": "emails/order/Order_In_Office.tsx",
+  "html": "out/order/Order_In_Office.html",
+  "variables": [
+    {
+      "tag": "{{lead.id}}",
+      "key": "lead.id",
+      "description": "Номер сделки: номер заказа или заявки на продажу",
+      "sample": "30170439",
+      "source": "amoCRM"
+    }
+  ],
+  "preview": {
+    "subject": "Ваш заказ №30170439 готов к выдаче",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/map.jpg",
+    "https://storage.yandexcloud.net/images-email/success.jpg",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-666",
+  "audit": {
+    "status": "updated",
+    "frame": "В Офисе",
+    "changes": [
+      "Каркас v2: баннер подписки на гайд, копирайт «2025», строка «Отписаться от рассылки можно по ссылке.»",
+      "Отступ 24px под картой",
+      "Добавлен блок деталей заказа (товар, суммы, получатель, доставка, оплата), как в макете"
+    ],
+    "open": [
+      "Чек — захардкоженный образец (товар, суммы, получатель, адрес), переменные не определены.",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [
+    "В тексте телефон +7 499 992 80 47 отличается от телефона в футере (+7 499 653-89-57) — проверить актуальность."
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Приведено к макету Figma «В Офисе»"
+    }
+  ]
+}

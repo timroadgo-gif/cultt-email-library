@@ -1,0 +1,50 @@
+{
+  "id": "waiting-list-item",
+  "name": "Лот из листа ожидания в наличии",
+  "description": "Клиенту: лот из листа ожидания появился на сайте.",
+  "category": "common",
+  "categoryLabel": "Аккаунт и сервис",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Лот из листа ожидания в наличии!",
+  "preheader": "Лот из листа ожидания в наличии!",
+  "utmSource": "unisender_service",
+  "source": "emails/common/WaitingListItem.tsx",
+  "html": "out/common/WaitingListItem.html",
+  "variables": [],
+  "preview": {
+    "subject": "Лот из листа ожидания в наличии!",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-2317",
+  "audit": {
+    "status": "updated",
+    "frame": "Лист ожидания",
+    "changes": [
+      "Каркас v2: баннер подписки на гайд, копирайт «2025», строка «Отписаться от рассылки можно по ссылке.»",
+      "Заголовок «Товар из листа ожидания в наличии!», «Товар из вашего листа ожидания уже на сайте», «сайте» — жирная подчёркнутая ссылка на thecultt.com, как в макете"
+    ],
+    "open": [
+      "Тема и прехедер в макете не показаны — оставлены прежние («Лот из листа ожидания в наличии!»).",
+      "В карточке макета есть строка рассрочки «38 750 ₽ × 4 платежа в сплит» с логотипом и иконка «избранное» с точками карусели на фото: ассетов и правила расчёта суммы нет — не реализовано.",
+      "Карточка товара и ссылка кнопки «ССЫЛКА» — по-прежнему образцы.",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [
+    "Карточка лота (фото, название, состояние, цена) и ссылка «ССЫЛКА» захардкожены как образец."
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Приведено к макету Figma «Лист ожидания»"
+    }
+  ]
+}

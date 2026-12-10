@@ -1,0 +1,46 @@
+{
+  "id": "register-set-password",
+  "name": "Регистрация: задайте пароль (на будущее)",
+  "description": "После регистрации: создать пароль для учётной записи по кнопке. В макете помечено «на будущее».",
+  "category": "common",
+  "categoryLabel": "Аккаунт и сервис",
+  "status": "draft",
+  "trigger": "Не определён: в макете фрейм подписан «Подтверждение регистрации (на будущее)».",
+  "subject": "Задайте пароль для входа в учетную запись",
+  "preheader": "Задайте пароль для входа в учетную запись",
+  "utmSource": "unisender_service",
+  "source": "emails/common/RegisterSetPassword.tsx",
+  "html": "out/common/RegisterSetPassword.html",
+  "variables": [],
+  "preview": {
+    "subject": "Задайте пароль для входа в учетную запись",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-2317",
+  "audit": {
+    "status": "new",
+    "frame": "Подтверждение регистрации (на будущее)",
+    "changes": [
+      "Новое письмо по макету, каркас v2"
+    ],
+    "open": [
+      "Тема и прехедер в макете не указаны — временно равны заголовку.",
+      "Адрес кнопки «Задать пароль» не определён (#pending:set-password).",
+      "Система отправки не подтверждена (utm_source unisender_service — как у остальных писем регистрации).",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Подтверждение регистрации (на будущее)»"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "concierge-paid-awaiting-office",
+  "name": "Консьерж: оплачено, ждём лот в офисе",
+  "description": "Клиенту консьерж-сервиса: оплата прошла, лот едет в офис на аутентификацию.",
+  "category": "concierge",
+  "categoryLabel": "Консьерж-сервис",
+  "status": "draft",
+  "trigger": "Оплата заказа консьерж-сервиса (по названию фрейма «Оплачено и ожидаем в офисе»).",
+  "subject": "Важное от консьерж-сервиса",
+  "preheader": "Ваш заказ оплачен, ожидаем доставку в офис",
+  "utmSource": "amo_service",
+  "source": "emails/concierge/Concierge_Paid_Awaiting_Office.tsx",
+  "html": "out/concierge/Concierge_Paid_Awaiting_Office.html",
+  "variables": [],
+  "preview": {
+    "subject": "Важное от консьерж-сервиса",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-5537",
+  "audit": {
+    "status": "new",
+    "frame": "Письмо №2 (Оплачено и ожидаем в офисе)",
+    "changes": [
+      "Новое письмо по макету, футер консьерж-рассылки"
+    ],
+    "open": [
+      "«[Имя]» — подстановка имени из макета, тег не определён (placeholder-pending).",
+      "Прехедер в макете «Ваш заказа оплачен…» — опечатка исправлена на «Ваш заказ оплачен…».",
+      "Адрес ссылки «здесь» (об аутентификации) не определён (#pending:authentication-info); возможно, это страница /authentication — нужно подтверждение.",
+      "Футер консьерж-рассылки реализован без мокапа iPhone, бейджа App Store (вместо него текстовая кнопка) и декоративного логотипа внизу — ассетов нет.",
+      "Не определены адреса: «Культ сумок» (Telegram), App Store, «здесь» (отписка) — #pending:*.",
+      "Система отправки не подтверждена: utm_source amo_service выбран условно.",
+      "Телефон в футере макета +7 499 992 80 47 отличается от футера остальных писем (+7 499 653-89-57)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Письмо №2 (Оплачено и ожидаем в офисе)»"
+    }
+  ]
+}

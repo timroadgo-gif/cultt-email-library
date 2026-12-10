@@ -1,0 +1,47 @@
+{
+  "id": "sell-amo-not-confirmed",
+  "name": "АМО: подлинность лота не подтверждена",
+  "description": "Продавцу: подлинность не удалось подтвердить на 100%, лот нужно забрать.",
+  "category": "sell",
+  "categoryLabel": "Продажа лотов",
+  "status": "draft",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Статус продажи A.P.C. Demi Lune №24378429",
+  "preheader": "К сожалению, нам не удалось на 100% подтвердить подлинность лота",
+  "utmSource": "amo_service",
+  "source": "emails/sell/AMO/Sell_AMO_Not_Confirmed.tsx",
+  "html": "out/sell/AMO/Sell_AMO_Not_Confirmed.html",
+  "variables": [],
+  "preview": {
+    "subject": "Статус продажи A.P.C. Demi Lune №24378429",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-3744",
+  "audit": {
+    "status": "new",
+    "frame": "АМО рассылки_2: текст «не подтвердили подлинность»",
+    "changes": [
+      "Новое письмо по макету: каркас v2 с плашкой «Отслеживайте…», без баннера подписки"
+    ],
+    "open": [
+      "График выдачи 16:00–20:00 отличается от писем АСЦ (16:00–21:00) — нужна сверка.",
+      "Адрес кнопки «Правила и условия продажи» не определён (#pending:sell-rules).",
+      "Тема и прехедер в макете не указаны: тема — заголовок «Статус продажи … №…», прехедер — первая фраза письма.",
+      "Название и номер лота — образец из макета, переменные не определены.",
+      "Система отправки (по названию доски — amoCRM) не подтверждена; utm_source amo_service.",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «АМО рассылки_2: текст «не подтвердили подлинность»»"
+    }
+  ]
+}

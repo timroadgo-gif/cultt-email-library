@@ -1,0 +1,56 @@
+{
+  "id": "order-awaiting-payment",
+  "name": "Заказ ожидает оплаты",
+  "description": "Покупателю: заказ забронирован, оплатить в течение 10 минут, иначе аннулируется.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "draft",
+  "trigger": "Заказ оформлен, но не оплачен (по фрейму «Письмо №2 (Заказ ожидает оплаты)»).",
+  "subject": "Ваш заказ №{{lead.id}} ожидает оплаты",
+  "preheader": "Оплатите заказ в течение 10 минут",
+  "utmSource": "unisender_service",
+  "source": "emails/order/Order_Awaiting_Payment.tsx",
+  "html": "out/order/Order_Awaiting_Payment.html",
+  "variables": [
+    {
+      "tag": "{{lead.id}}",
+      "key": "lead.id",
+      "description": "Номер сделки: номер заказа или заявки на продажу",
+      "sample": "30170439",
+      "source": "amoCRM"
+    }
+  ],
+  "preview": {
+    "subject": "Ваш заказ №30170439 ожидает оплаты",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/success.jpg",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-666",
+  "audit": {
+    "status": "new",
+    "frame": "Письмо №2 (Заказ ожидает оплаты)",
+    "changes": [
+      "Новое письмо по макету: текст + детали заказа, каркас v2"
+    ],
+    "open": [
+      "В макете в чеке статус оплаты «Оплачено» — противоречит смыслу письма. Чек — захардкоженный образец; до запуска статус должен стать динамическим.",
+      "Кнопки «Оплатить» в макете нет — ссылку на оплату не добавлял.",
+      "Система отправки не подтверждена (utm_source unisender_service — по аналогии с «Заказ оформлен»).",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Письмо №2 (Заказ ожидает оплаты)»"
+    }
+  ]
+}

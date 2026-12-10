@@ -1,0 +1,34 @@
+{
+  "id": "push-requisites",
+  "name": "Запрос реквизитов для выплаты",
+  "description": "Продавцу: выплата готова, нужно заполнить или исправить реквизиты в личном кабинете.",
+  "category": "common",
+  "categoryLabel": "Аккаунт и сервис",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Мы готовы направить выплату за ваш лот, необходимы только ваши реквизиты!",
+  "preheader": "Просим вас заполнить их в личном кабинете",
+  "utmSource": "amo_service",
+  "source": "emails/common/Push_Requisites.tsx",
+  "html": "out/common/Push_Requisites.html",
+  "variables": [],
+  "preview": {
+    "subject": "Мы готовы направить выплату за ваш лот, необходимы только ваши реквизиты!",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": null,
+  "audit": {
+    "status": "unchanged",
+    "changes": [],
+    "open": [
+      "В предоставленных досках Figma макета этого письма нет — оставлено без изменений (каркас v1)."
+    ]
+  },
+  "notes": [],
+  "changelog": []
+}

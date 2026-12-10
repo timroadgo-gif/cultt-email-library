@@ -1,0 +1,47 @@
+{
+  "id": "concierge-request-received",
+  "name": "Консьерж: заявка получена",
+  "description": "Клиенту консьерж-сервиса: заявка на поиск лота получена, менеджер свяжется.",
+  "category": "concierge",
+  "categoryLabel": "Консьерж-сервис",
+  "status": "draft",
+  "trigger": "Новая заявка консьерж-сервиса в статусе «Неразобранное» (по названию фрейма).",
+  "subject": "[Имя], скоро с вами свяжемся",
+  "preheader": "По заказу с консьерж-сервисом",
+  "utmSource": "amo_service",
+  "source": "emails/concierge/Concierge_Request_Received.tsx",
+  "html": "out/concierge/Concierge_Request_Received.html",
+  "variables": [],
+  "preview": {
+    "subject": "[Имя], скоро с вами свяжемся",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-5537",
+  "audit": {
+    "status": "new",
+    "frame": "Письмо №1 (Неразобранное)",
+    "changes": [
+      "Новое письмо по макету, футер консьерж-рассылки"
+    ],
+    "open": [
+      "«[Имя]» — подстановка имени из макета, тег не определён (placeholder-pending).",
+      "В макете «Здравствуйте!» повторено дважды (приветствие и начало абзаца) — оставлено одно.",
+      "Адрес ссылки «любым удобным способом» не определён (#pending:concierge-contacts).",
+      "Футер консьерж-рассылки реализован без мокапа iPhone, бейджа App Store (вместо него текстовая кнопка) и декоративного логотипа внизу — ассетов нет.",
+      "Не определены адреса: «Культ сумок» (Telegram), App Store, «здесь» (отписка) — #pending:*.",
+      "Система отправки не подтверждена: utm_source amo_service выбран условно.",
+      "Телефон в футере макета +7 499 992 80 47 отличается от футера остальных писем (+7 499 653-89-57)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «Письмо №1 (Неразобранное)»"
+    }
+  ]
+}

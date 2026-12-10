@@ -1,0 +1,50 @@
+{
+  "id": "register-success-password",
+  "name": "Регистрация: новый пароль",
+  "description": "После регистрации: письмо с паролем для входа.",
+  "category": "common",
+  "categoryLabel": "Аккаунт и сервис",
+  "status": "production",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Вы успешно зарегистрировались на платформе THE CULTT.",
+  "preheader": "Вы успешно зарегистрировались на платформе THE CULTT.",
+  "utmSource": "unisender_service",
+  "source": "emails/common/RegisterSuccessPassword.tsx",
+  "html": "out/common/RegisterSuccessPassword.html",
+  "variables": [],
+  "preview": {
+    "subject": "Вы успешно зарегистрировались на платформе THE CULTT.",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-2317",
+  "audit": {
+    "status": "updated",
+    "frame": "Подтверждение регистрации («Вы успешно зарегистрированы…»)",
+    "changes": [
+      "Каркас v2: баннер подписки на гайд, копирайт «2025», строка «Отписаться от рассылки можно по ссылке.»",
+      "Текст: «Вы успешно зарегистрированы на платформе thecultt.com.», «Ваш новый пароль для входа в учетную запись:» — как в макете",
+      "Пароль — в зелёной плашке на всю ширину (как в макете) вместо жирного заголовка с отрицательным отступом"
+    ],
+    "open": [
+      "В макете нет абзаца «Напоминаем, что при совершении покупки вы соглашаетесь с офертой…». Это юридический текст — оставлен до подтверждения юристом/владельцем продукта.",
+      "Тема и прехедер в макете не показаны — оставлены прежние.",
+      "Пароль «Test_Password» — образец, переменная не определена.",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [
+    "Пароль «Test_Password» захардкожен как образец — не переменная."
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Приведено к макету Figma «Подтверждение регистрации («Вы успешно зарегистрированы…»)»"
+    }
+  ]
+}

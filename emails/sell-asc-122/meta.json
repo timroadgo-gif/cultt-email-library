@@ -1,0 +1,47 @@
+{
+  "id": "sell-asc-122",
+  "name": "АСЦ-122: необходимо забрать лот",
+  "description": "Продавцу: срок договора закончился, лот нужно забрать до даты.",
+  "category": "sell",
+  "categoryLabel": "Продажа лотов",
+  "status": "draft",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Статус продажи Chrome Hearts Dagger 30170439",
+  "preheader": "Вам необходимо забрать лот",
+  "utmSource": "unisender_service",
+  "source": "emails/sell/ASC/Sell_ASC_122.tsx",
+  "html": "out/sell/ASC/Sell_ASC_122.html",
+  "variables": [],
+  "preview": {
+    "subject": "Статус продажи Chrome Hearts Dagger 30170439",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-4743",
+  "audit": {
+    "status": "new",
+    "frame": "АСЦ-121 проведение снижения 122",
+    "changes": [
+      "Новое письмо по макету: каркас v2 без баннера подписки и без плашки «Отслеживайте…»"
+    ],
+    "open": [
+      "Фрейм в макете подписан «АСЦ-121 проведение снижения 122», но текст — о завершении договора; id письма взят по номеру 122.",
+      "Тема и прехедер в макете не указаны: тема — как у АСЦ-346 («Статус продажи … №…»), прехедер — подзаголовок письма.",
+      "Название лота, номер заявки, даты, суммы и карточка лота — образцы из макета, переменные не определены (как в АСЦ-346). Фото лота — образец IMAGES.product.",
+      "Телефон в футере макета +7 499 992 80 47, в футере библиотеки +7 499 653-89-57 (общий футер не менялся).",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «АСЦ-121 проведение снижения 122»"
+    }
+  ]
+}

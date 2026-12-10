@@ -1,0 +1,46 @@
+{
+  "id": "sell-asc-354",
+  "name": "АСЦ-354: лот будет снят с продажи",
+  "description": "Продавцу: срок договора заканчивается, лот нужно забрать в течение 30 дней.",
+  "category": "sell",
+  "categoryLabel": "Продажа лотов",
+  "status": "draft",
+  "trigger": "Не определён по доступным источникам (см. audit.open)",
+  "subject": "Статус продажи Chrome Hearts Dagger 30170439",
+  "preheader": "Ваш лот будет снят с продажи",
+  "utmSource": "unisender_service",
+  "source": "emails/sell/ASC/Sell_ASC_354.tsx",
+  "html": "out/sell/ASC/Sell_ASC_354.html",
+  "variables": [],
+  "preview": {
+    "subject": "Статус продажи Chrome Hearts Dagger 30170439",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-4743",
+  "audit": {
+    "status": "new",
+    "frame": "АСЦ-354 готовим к возврату-2",
+    "changes": [
+      "Новое письмо по макету: каркас v2 без баннера подписки и без плашки «Отслеживайте…»"
+    ],
+    "open": [
+      "Тема и прехедер в макете не указаны: тема — как у АСЦ-346 («Статус продажи … №…»), прехедер — подзаголовок письма.",
+      "Название лота, номер заявки, даты, суммы и карточка лота — образцы из макета, переменные не определены (как в АСЦ-346). Фото лота — образец IMAGES.product.",
+      "Телефон в футере макета +7 499 992 80 47, в футере библиотеки +7 499 653-89-57 (общий футер не менялся).",
+      "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
+    ]
+  },
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Свёрстано по макету Figma «АСЦ-354 готовим к возврату-2»"
+    }
+  ]
+}

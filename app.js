@@ -1,7 +1,7 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210110959";
+const BUILD = "20261210111710";
 const app = document.getElementById("app");
 const state = { data: null, q: "", cat: "all", audit: "all" };
 
@@ -144,6 +144,7 @@ function renderLibrary() {
   const draw = () => {
     const list = data.emails.filter((e) => (state.cat === "all" || e.category === state.cat) && (state.audit === "all" || auditStatus(e) === state.audit) && matches(e, state.q));
     count.textContent = plural(list.length, "письмо", "письма", "писем");
+    if (thumbObserver && thumbObserver.disconnect) thumbObserver.disconnect(); // старые карточки больше не нужны
     grid.replaceChildren(...(list.length ? list.map(card) : [h("div", { class: "empty" }, "Ничего не найдено")]));
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat ? b.dataset.cat === state.cat : b.dataset.audit === state.audit)));
   };
@@ -178,11 +179,37 @@ function renderLibrary() {
   );
   draw();
 }
-function card(e) {
-  const thumb = h("div", { class: "thumb", "aria-hidden": "true" });
-  thumb.append(h("iframe", { src: emailUrl(e.id, "preview.html"), loading: "lazy", tabindex: "-1", title: "", sandbox: "allow-same-origin" }));
+/* Превью-документ: одна композиция для всех писем (серый фон 16:10, письмо по центру с отступом сверху,
+   низ обрезан краем). Картинка — статичная миниатюра из сборки (thumbs/*.webp); если её нет — живой iframe. */
+let thumbObserver = null;
+const lazyThumbs = () => thumbObserver || (thumbObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries, obs) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.src = en.target.dataset.src;
+      obs.unobserve(en.target);
+    }), { rootMargin: "600px 0px" })
+  : { observe: (img) => { img.src = img.dataset.src; } });
+function docPreview(e, index) {
+  const box = h("div", { class: "doc-preview", "aria-hidden": "true" });
+  if (e.thumb) {
+    const eager = index < 6;
+    const img = h("img", {
+      class: "doc", decoding: "async", fetchpriority: index < 3 ? "high" : null,
+      width: e.thumb.width, height: e.thumb.height, alt: "",
+      // картинки, созданные скриптом до вставки в DOM, Chromium грузит сразу даже с loading="lazy" —
+      // поэтому вне первого экрана src ставит IntersectionObserver
+      src: eager ? e.thumb.src : null, "data-src": eager ? null : e.thumb.src,
+    });
+    if (!eager) lazyThumbs().observe(img);
+    box.append(img);
+  } else {
+    box.append(h("iframe", { class: "doc doc-live", src: emailUrl(e.id, "preview.html"), loading: "lazy", tabindex: "-1", title: "", sandbox: "allow-same-origin", scrolling: "no" }));
+  }
+  return box;
+}
+function card(e, index) {
   return h("a", { class: "card", href: "#/email/" + encodeURIComponent(e.id) },
-    thumb,
+    docPreview(e, index),
     h("div", { class: "card-body" },
       h("div", { class: "card-name" }, e.name),
       h("div", { class: "card-meta" }, e.categoryLabel, h("span", { class: "dot", "aria-hidden": "true" }, "·"), auditLabel(e))));

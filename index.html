@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="app-build" content="20261210101717">
+  <meta name="robots" content="noindex">
+  <title>THE CULTT — библиотека писем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261210101717">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">THE CULTT</span>
+      <span class="brand-sub">Email Design System</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#/" data-nav="emails">Письма</a>
+      <a href="#/tokens" data-nav="tokens">Токены</a>
+      <a href="#/components" data-nav="components">Компоненты</a>
+      <a href="#/variables" data-nav="variables">Переменные</a>
+      <a href="#/checks" data-nav="checks">Проверки</a>
+    </nav>
+  </header>
+  <main id="app" class="app" aria-live="polite">
+    <p class="loading">Загружаю реестр писем…</p>
+  </main>
+  <footer class="footer" id="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=20261210101717"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210111710";
+const BUILD = "20261210111812";
 const app = document.getElementById("app");
 const state = { data: null, q: "", cat: "all", audit: "all" };
 
@@ -608,6 +608,14 @@ function renderChecks() {
 }
 
 /* ---------- start ---------- */
+// GitHub Pages кэширует index.html ~10 минут: если на сервере уже новая сборка — один раз перезагружаемся
+fetch("version.json", { cache: "no-store" }).then((r) => r.json()).then((v) => {
+  if (v.build && v.build !== BUILD && sessionStorage.getItem("reloadedFor") !== v.build) {
+    sessionStorage.setItem("reloadedFor", v.build);
+    location.reload();
+  }
+}).catch(() => {});
+
 fetch("data/library.json?v=" + BUILD, { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {

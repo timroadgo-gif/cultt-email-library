@@ -1,7 +1,7 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210110859";
+const BUILD = "20261210110959";
 const app = document.getElementById("app");
 const state = { data: null, q: "", cat: "all", audit: "all" };
 
@@ -88,6 +88,7 @@ function emailFrame(src, { onHeight, title }) {
       // только превью: отключаем автоувеличение текста мобильных браузеров в iframe (HTML письма не меняется)
       d.documentElement.style.webkitTextSizeAdjust = "100%";
       d.documentElement.style.textSizeAdjust = "100%";
+      d.documentElement.style.overflowY = "hidden"; // высота iframe подгоняется под письмо — вертикальная прокрутка не нужна
       const el = d.documentElement;
       // при горизонтальном переполнении появится полоса прокрутки — добавляем её высоту, чтобы не было вертикальной
       const hScroll = el.scrollWidth > el.clientWidth ? 16 : 0;

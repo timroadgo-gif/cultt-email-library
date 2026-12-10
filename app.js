@@ -1,7 +1,7 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210105516";
+const BUILD = "20261210110859";
 const app = document.getElementById("app");
 const state = { data: null, q: "", cat: "all", audit: "all" };
 
@@ -62,18 +62,9 @@ const auditBadge = (e) => {
   const [label, cls] = AUDIT[auditStatus(e)] || [auditStatus(e), ""];
   return h("span", { class: "badge " + cls, title: "Аудит по макетам Figma" + (e.audit && e.audit.frame ? ": «" + e.audit.frame + "»" : "") }, label);
 };
+const auditLabel = (e) => h("span", { class: "status status-" + auditStatus(e) }, (AUDIT[auditStatus(e)] || [auditStatus(e)])[0]);
 /* Постоянная прямая ссылка на письмо: /emails/<id>/ (страница-переход на карточку, работает при обновлении и пересылке) */
 const directUrl = (id) => new URL("emails/" + encodeURIComponent(id) + "/", location.href.split("#")[0]).href;
-function downloadsPanel(compact) {
-  const d = state.data.downloads || [];
-  if (!d.length) return null;
-  return h("div", { class: "panel pad downloads" },
-    h("h3", null, "Скачать пакеты для разработчиков"),
-    compact ? null : h("p", { class: "small muted" }, "Каждый ZIP собран из того же источника и тем же рендером, что и превью: исходники писем (.tsx), production-HTML, текстовые версии, паспорта писем (*.meta.json), общие компоненты и токены (shared/), картинки (assets/), словарь переменных (VARIABLES.md), инструкция по интеграции (README.md) и манифест изменений (CHANGES.md, manifest.json)."),
-    h("div", { class: "dl-list" }, d.map((p) => h("a", { class: "dl", href: p.href + "?v=" + BUILD, download: p.file },
-      h("b", null, p.title), h("span", { class: "small muted" }, plural(p.count, "письмо", "письма", "писем") + " · " + kb(p.bytes) + " · " + p.file),
-      compact ? null : h("span", { class: "small" }, p.description)))));
-}
 function checkBadge(e) {
   const err = e.checks.errors.length, own = e.checks.own, inh = e.checks.inherited;
   if (err) return h("span", { class: "badge error", title: "Ошибки проверки" }, "✕ " + plural(err, "ошибка", "ошибки", "ошибок"));
@@ -94,6 +85,9 @@ function emailFrame(src, { onHeight, title }) {
     try {
       const d = f.contentDocument;
       if (!d || !d.documentElement) return;
+      // только превью: отключаем автоувеличение текста мобильных браузеров в iframe (HTML письма не меняется)
+      d.documentElement.style.webkitTextSizeAdjust = "100%";
+      d.documentElement.style.textSizeAdjust = "100%";
       const el = d.documentElement;
       // при горизонтальном переполнении появится полоса прокрутки — добавляем её высоту, чтобы не было вертикальной
       const hScroll = el.scrollWidth > el.clientWidth ? 16 : 0;
@@ -144,65 +138,127 @@ function renderLibrary() {
   const { data } = state;
   const grid = h("div", { class: "grid" });
   const count = h("p", { class: "result-count" });
-  const catButtons = [];
+  const buttons = [];
 
   const draw = () => {
     const list = data.emails.filter((e) => (state.cat === "all" || e.category === state.cat) && (state.audit === "all" || auditStatus(e) === state.audit) && matches(e, state.q));
-    count.textContent = plural(list.length, "письмо", "письма", "писем") + (state.q ? " по запросу «" + state.q + "»" : "");
-    grid.replaceChildren(...(list.length ? list.map(card) : [h("div", { class: "empty" }, "Ничего не найдено. Попробуйте другое слово или категорию.")]));
-    catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat ? b.dataset.cat === state.cat : b.dataset.audit === state.audit)));
+    count.textContent = plural(list.length, "письмо", "письма", "писем");
+    grid.replaceChildren(...(list.length ? list.map(card) : [h("div", { class: "empty" }, "Ничего не найдено")]));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat ? b.dataset.cat === state.cat : b.dataset.audit === state.audit)));
+  };
+  const navItem = (attrs, label, n, onclick) => {
+    const b = h("button", { type: "button", ...attrs, onclick: () => { onclick(); draw(); } }, h("span", null, label), h("span", { class: "count" }, n));
+    buttons.push(b);
+    return b;
   };
 
   const cats = [{ key: "all", label: "Все письма", count: data.emails.length }, ...data.categories];
+  const statuses = [["all", "Все"], ...Object.entries(AUDIT).map(([k, [label]]) => [k, label])]
+    .map(([key, label]) => [key, label, key === "all" ? data.emails.length : data.emails.filter((e) => auditStatus(e) === key).length])
+    .filter(([key, , n]) => key === "all" || n);
+
   const sidebar = h("aside", { class: "sidebar" },
     h("input", {
-      class: "search", type: "search", placeholder: "Поиск писем", value: state.q, "aria-label": "Поиск писем",
+      class: "search", type: "search", placeholder: "Поиск", value: state.q, "aria-label": "Поиск писем",
       oninput: (ev) => { state.q = ev.target.value.trim(); draw(); },
     }),
-    h("div", { class: "cats", role: "group", "aria-label": "Категории" },
-      cats.map((c) => {
-        const b = h("button", { type: "button", "data-cat": c.key, title: c.description || "", onclick: () => { state.cat = c.key; draw(); } },
-          h("span", null, c.label), h("span", { class: "badge" }, c.count));
-        catButtons.push(b);
-        return b;
-      })),
-    h("div", { class: "cats", role: "group", "aria-label": "Аудит по Figma" },
-      h("div", { class: "small muted", style: "margin:12px 0 4px" }, "Аудит по макетам Figma"),
-      [["all", "Все статусы"], ...Object.entries(AUDIT).map(([k, [label]]) => [k, label])].map(([key, label]) => {
-        const n = key === "all" ? data.emails.length : data.emails.filter((e) => auditStatus(e) === key).length;
-        if (!n && key !== "all") return null;
-        const b = h("button", { type: "button", "data-audit": key, onclick: () => { state.audit = key; draw(); } }, h("span", null, label), h("span", { class: "badge" }, n));
-        catButtons.push(b);
-        return b;
-      })),
-    h("p", { class: "small muted" }, "Письма регистрируются автоматически из папки emails/. Как добавить письмо — docs/agent-workflow.md."),
+    h("nav", { class: "side-group", "aria-label": "Категории" },
+      h("div", { class: "side-title" }, "Категории"),
+      cats.map((c) => navItem({ "data-cat": c.key }, c.label, c.count, () => { state.cat = c.key; }))),
+    h("nav", { class: "side-group", "aria-label": "Статус" },
+      h("div", { class: "side-title" }, "Статус"),
+      statuses.map(([key, label, n]) => navItem({ "data-audit": key }, label, n, () => { state.audit = key; }))),
   );
 
+  document.title = "Письма — THE CULTT";
   app.append(
-    h("h1", null, "Библиотека писем"),
-    h("p", { class: "lead" }, "Все транзакционные письма THE CULTT из единого реестра: превью на десктопе и мобильном, тема и прехедер, production-HTML для копирования, результаты автоматических проверок."),
-    downloadsPanel(true),
-    h("div", { class: "library" }, sidebar, h("section", null, count, grid)),
+    h("header", { class: "page-head" }, h("h1", null, "Письма"), count),
+    h("div", { class: "library" }, sidebar, grid),
   );
   draw();
 }
 function card(e) {
   const thumb = h("div", { class: "thumb", "aria-hidden": "true" });
-  const f = h("iframe", { src: emailUrl(e.id, "preview.html"), loading: "lazy", tabindex: "-1", title: "", sandbox: "allow-same-origin" });
-  // миниатюра сдвинута вверх (CSS), чтобы одинаковая у всех шапка не делала карточки похожими
-  thumb.append(f);
+  thumb.append(h("iframe", { src: emailUrl(e.id, "preview.html"), loading: "lazy", tabindex: "-1", title: "", sandbox: "allow-same-origin" }));
   return h("a", { class: "card", href: "#/email/" + encodeURIComponent(e.id) },
     thumb,
     h("div", { class: "card-body" },
-      h("div", { class: "card-cat" }, e.categoryLabel + (e.group ? " · " + e.group : "")),
       h("div", { class: "card-name" }, e.name),
-      h("div", { class: "card-subject" }, e.subjectPreview),
-      h("div", { class: "card-meta" }, auditBadge(e), statusBadge(e.status), checkBadge(e), e.variables.length ? h("span", { class: "badge accent" }, "{{ }} " + e.variables.length) : null),
-    ));
+      h("div", { class: "card-meta" }, e.categoryLabel, h("span", { class: "dot", "aria-hidden": "true" }, "·"), auditLabel(e))));
 }
 
 /* ---------- Письмо ---------- */
+/* Публичная страница письма: заголовок, входящие, превью. Технические вкладки (HTML, текст, переменные, проверки,
+   паспорт) — режим разработчика: #/email/<id>?dev=1 (в интерфейсе не показывается). */
+const cleanTrigger = (t) => (t && !/^Не определён/i.test(t) ? t.replace(/\s*\([^)]*\)/g, "").replace(/\s+\./g, ".").trim() : "");
 function renderEmail(id, params) {
+  if (params.get("dev") === "1") return renderEmailDev(id, params);
+  const e = state.data.emails.find((x) => x.id === id);
+  if (!e) {
+    app.append(h("h1", null, "Письмо не найдено"), h("p", null, h("a", { href: "#/" }, "Все письма")));
+    return;
+  }
+  document.title = e.name + " — THE CULTT";
+  const trigger = cleanTrigger(e.trigger);
+
+  app.append(
+    h("div", { class: "crumbs" }, h("a", { href: "#/" }, "← Письма")),
+    h("header", { class: "email-head" },
+      h("div", { class: "eyebrow" }, e.categoryLabel, h("span", { class: "dot", "aria-hidden": "true" }, "·"), auditLabel(e)),
+      h("h1", null, e.name),
+      h("p", { class: "lead" }, e.description, trigger ? " Когда отправляется: " + trigger.charAt(0).toLowerCase() + trigger.slice(1) : ""),
+      h("p", { class: "meta-line" },
+        h("span", null, "id ", h("span", { class: "mono" }, e.id)),
+        e.utmSource ? h("span", null, "utm_source ", h("span", { class: "mono" }, e.utmSource)) : null)),
+  );
+
+  // Входящие: отправитель, тема, прехедер (без технических пояснений)
+  app.append(h("div", { class: "inbox", "aria-label": "Письмо во входящих" },
+    h("div", { class: "avatar", "aria-hidden": "true" }, "TC"),
+    h("div", { class: "inbox-text" },
+      h("div", { class: "inbox-from" }, "THE CULTT"),
+      h("div", { class: "inbox-subject" }, e.subjectPreview || "(без темы)"),
+      h("div", { class: "inbox-pre" }, e.preheaderIntended || e.preheaderRendered || e.inboxFallback || ""))));
+
+  const toolbar = h("div", { class: "toolbar" });
+  const stage = h("div", { class: "stage" });
+  app.append(toolbar, stage);
+
+  const draw = () => {
+    const view = params.get("view") === "mobile" ? "mobile" : "desktop";
+    const file = params.get("data") === "tags" ? "production.html" : "preview.html"; // мердж-теги — только по ?data=tags
+    toolbar.replaceChildren(
+      h("div", { class: "seg", role: "group", "aria-label": "Ширина превью" },
+        [["desktop", "Десктоп"], ["mobile", "Мобильный"]].map(([v, t]) => h("button", {
+          type: "button", "aria-pressed": String(view === v),
+          onclick: () => { params.set("view", v); setParams(id, params); draw(); },
+        }, t))),
+      h("span", { class: "spacer" }),
+      h("a", { class: "btn", href: emailUrl(e.id, "production.html"), download: e.id + ".html" }, "Скачать HTML"),
+      h("a", { class: "btn", href: emailUrl(e.id, file), target: "_blank", rel: "noopener" }, "Открыть отдельно"),
+      h("button", { class: "btn", type: "button", onclick: async () => { await copyText(directUrl(e.id)); toast("Ссылка скопирована"); } }, "Ссылка на письмо"),
+    );
+    const frame = h("div", { class: "frame " + view });
+    frame.append(emailFrame(emailUrl(e.id, file), { title: "Превью: " + e.name, onHeight: (px) => { frame.firstChild.style.height = px + "px"; } }));
+    stage.replaceChildren(frame);
+    fit();
+  };
+  // На узком экране кадр не обрезается, а уменьшается целиком (ширина письма внутри остаётся 800 / 375 px)
+  const fit = () => {
+    const frame = stage.firstChild;
+    if (!frame) return;
+    frame.style.zoom = "";
+    const cs = getComputedStyle(stage);
+    const free = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const scale = Math.min(1, free / frame.offsetWidth);
+    if (scale < 1) frame.style.zoom = String(Math.floor(scale * 1000) / 1000);
+  };
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", () => window.removeEventListener("resize", fit), { once: true });
+  draw();
+}
+
+function renderEmailDev(id, params) {
   const e = state.data.emails.find((x) => x.id === id);
   if (!e) {
     app.append(h("h1", null, "Письмо не найдено"), h("p", null, h("a", { href: "#/" }, "← к библиотеке")));
@@ -389,12 +445,18 @@ function renderEmailChecks(e) {
 
 /* ---------- Токены ---------- */
 function renderDownloads() {
-  document.title = "Скачать — письма THE CULTT";
-  const counts = Object.keys(AUDIT).map((k) => [k, state.data.emails.filter((e) => auditStatus(e) === k).length]).filter(([, n]) => n);
+  document.title = "Скачать — THE CULTT";
+  const d = state.data.downloads || [];
   app.append(
-    h("h1", null, "Скачать"),
-    h("p", { class: "lead" }, "ZIP-пакеты сервисных писем для разработчиков. Аудит по макетам Figma: " + counts.map(([k, n]) => AUDIT[k][0].toLowerCase() + " — " + n).join(", ") + "."),
-    downloadsPanel(false),
+    h("header", { class: "page-head" },
+      h("h1", null, "Скачать"),
+      h("p", { class: "lead" }, "Архивы писем для разработки: исходники, готовый HTML, паспорта писем, картинки, словарь переменных и инструкция по интеграции.")),
+    h("ul", { class: "dl-list" }, d.map((p) => h("li", { class: "dl" },
+      h("div", { class: "dl-text" },
+        h("div", { class: "dl-title" }, p.title),
+        h("div", { class: "dl-desc" }, p.description),
+        h("div", { class: "dl-meta" }, plural(p.count, "письмо", "письма", "писем") + " · " + (p.bytes / 1048576).toFixed(1).replace(".", ",") + " МБ · ZIP")),
+      h("a", { class: "btn", href: p.href + "?v=" + BUILD, download: p.file }, "Скачать")))),
   );
 }
 
@@ -522,7 +584,7 @@ fetch("data/library.json?v=" + BUILD, { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
     state.data = data;
-    document.getElementById("footer").textContent = "Сборка " + data.build + " · " + data.emails.length + " писем · " + data.stack.renderer + " · генерируется из реестра emails/ — не редактируйте вручную";
+    document.getElementById("footer").textContent = "THE CULTT · сборка " + data.build;
     route();
   })
   .catch((err) => { app.replaceChildren(h("p", null, "Не удалось загрузить реестр: " + err.message)); });

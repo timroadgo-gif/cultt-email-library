@@ -1,7 +1,7 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210112657";
+const BUILD = "20261210114219";
 const app = document.getElementById("app");
 const state = { data: null, q: "", cat: "all", audit: "all", libScroll: 0, fromLibrary: false, section: null };
 /* Состояние каталога (категория, статус, поиск, прокрутка) переживает переход в письмо и обратно, в т.ч. перезагрузку */

@@ -1,0 +1,55 @@
+{
+  "id": "order-return-declined",
+  "name": "Возврат не принят: заберите лот",
+  "description": "Покупателю: лот, отправленный на возврат, принят в офис, но в возврате отказано — лот нужно забрать в бутике.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "draft",
+  "trigger": "Этап «Принято в офис, отказ в возврате» (флоу покупателя)",
+  "subject": "Статус возврата по заказу №{{lead.id}}",
+  "preheader": "Не сможем принять лот",
+  "utmSource": "amo_service",
+  "source": "emails/order/Order_Return_Declined.tsx",
+  "html": "out/order/Order_Return_Declined.html",
+  "variables": [
+    {
+      "tag": "{{lead.id}}",
+      "key": "lead.id",
+      "description": "Номер сделки: номер заказа или заявки на продажу",
+      "sample": "30170439",
+      "source": "amoCRM"
+    }
+  ],
+  "preview": {
+    "subject": "Статус возврата по заказу №30170439",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": null,
+  "audit": {
+    "status": "new",
+    "changes": [
+      "Новое письмо по документу «Заявка отклонена по причине состояния изделия» (раздел «Письма для флоу покупателя»): тема, прехедер и текст — как в документе",
+      "Каркас v2, как у остальных писем о заказах; номер — тег {{lead.id}}"
+    ],
+    "open": [
+      "В теме «по заказу №…», в тексте «по заявке №…» — в документе один и тот же образец номера; подставлен {{lead.id}} (номер заказа). Если у возврата свой номер заявки — нужен отдельный тег.",
+      "Часы бутика «с 11:00 до 22:00» — как в документе; в письмах продавцам выдача 16:00–21:00. Нужно подтвердить.",
+      "Кнопки в документе нет — письмо без CTA.",
+      "Макета в Figma нет; система отправки (amoCRM) и utm_source amo_service — как у писем о возврате."
+    ]
+  },
+  "updatedAt": "2026-12-10",
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Создано по документу «Заявка отклонена по причине состояния изделия»"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "order-return-exchange",
+  "name": "Возврат принят: обмен",
+  "description": "Покупателю: возвращённые лоты приняты в офисе, лот по обмену готовят к доставке.",
+  "category": "order",
+  "categoryLabel": "Заказы",
+  "status": "draft",
+  "trigger": "Этап «Принято в офисе. Обмен» (флоу покупателя)",
+  "subject": "Статус возврата по заявке №{{lead.id}}",
+  "preheader": "Приняли ваш лот. Готовим к доставке лот по обмену",
+  "utmSource": "amo_service",
+  "source": "emails/order/Order_Return_Exchange.tsx",
+  "html": "out/order/Order_Return_Exchange.html",
+  "variables": [
+    {
+      "tag": "{{lead.id}}",
+      "key": "lead.id",
+      "description": "Номер сделки: номер заказа или заявки на продажу",
+      "sample": "30170439",
+      "source": "amoCRM"
+    }
+  ],
+  "preview": {
+    "subject": "Статус возврата по заявке №30170439",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
+    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+  ],
+  "figma": null,
+  "audit": {
+    "status": "new",
+    "changes": [
+      "Новое письмо по документу «Заявка отклонена по причине состояния изделия» (раздел «Письма для флоу покупателя»): тема, прехедер и текст — как в документе",
+      "Каркас v2, как у остальных писем о заказах; номер — тег {{lead.id}}"
+    ],
+    "open": [
+      "Номер заявки на возврат — подставлен {{lead.id}}; если у возврата свой номер — нужен отдельный тег.",
+      "Кнопки в документе нет — письмо без CTA.",
+      "Макета в Figma нет; система отправки (amoCRM) и utm_source amo_service — как у писем о возврате."
+    ]
+  },
+  "updatedAt": "2026-12-10",
+  "notes": [],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Создано по документу «Заявка отклонена по причине состояния изделия»"
+    }
+  ]
+}

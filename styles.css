@@ -40,7 +40,8 @@ code, pre { font-family: var(--mono); }
 .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 40px; height: 56px; background: rgba(255,255,255,.86); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: baseline; gap: 10px; color: var(--text); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand-mark { font-weight: 600; font-size: 14px; letter-spacing: .1em; color: var(--accent); }
+.brand { align-items: center; }
+.brand-logo { display: block; height: 16px; width: auto; } /* официальный логотип (frontend-next: shared/assets/icons/logo.svg), 159×26 */
 .brand-sub { font-size: 13px; color: var(--muted); }
 .nav { display: flex; gap: 28px; }
 .nav a { color: var(--muted-2); font-size: 13px; white-space: nowrap; padding: 4px 0; }
@@ -84,7 +85,10 @@ h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
 .library > * { min-width: 0; }
 .sidebar { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 32px; }
 .search { width: 100%; height: 34px; padding: 0 12px; border-radius: var(--radius-sm); border: 0; background: var(--bg-soft); font-size: 13px; }
+.search { outline: none; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s; }
 .search::placeholder { color: var(--muted); }
+/* Фокус: тонкая нейтральная рамка внутрь (box-shadow — без сдвига макета) вместо зелёного outline */
+.search:focus, .search:focus-visible { outline: none; background: var(--bg); box-shadow: inset 0 0 0 1px #c7c7cc; }
 .side-group { display: flex; flex-direction: column; gap: 1px; }
 .side-title { font-size: 12px; color: var(--muted); margin: 0 0 6px 10px; }
 .side-group button { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 13px; color: var(--muted-2); cursor: pointer; }
@@ -106,13 +110,28 @@ h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
 .card-name { font-weight: 500; font-size: 14px; line-height: 1.35; }
 .card-meta { font-size: 12px; color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; }
 .card-meta .status { color: var(--muted); }
+/* Секции категорий: без контейнеров и фона — только заголовок, число и сетка */
+.groups { display: flex; flex-direction: column; gap: 72px; min-width: 0; }
+.group-title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+.group-count { font-size: 13px; font-weight: 400; color: var(--muted); }
 .empty { grid-column: 1 / -1; padding: 64px 0; text-align: center; color: var(--muted); }
 
 /* Страница письма */
-.crumbs { font-size: 13px; margin-bottom: 28px; }
-.crumbs a { color: var(--muted-2); }
+.crumbs { margin: -6px 0 22px -10px; }
+.back { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px 0 8px; border-radius: 8px; color: var(--text); font-size: 13px; font-weight: 500; }
+.back:hover { background: var(--bg-soft); text-decoration: none; }
+.back-icon { display: inline-flex; color: var(--muted-2); }
+.back:hover .back-icon { color: var(--text); }
 .email-head { max-width: 760px; margin-bottom: 32px; }
 .eyebrow { font-size: 12px; color: var(--muted); display: flex; align-items: center; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--bg-soft); color: var(--muted-2); font-size: 12px; line-height: 1; white-space: nowrap; }
+.chip-copy { cursor: pointer; transition: background .15s, color .15s; }
+.chip-copy:hover { background: var(--bg-hover); color: var(--text); }
+.chip-label { color: var(--muted); }
+.chip-value { font-family: var(--mono); font-size: 11.5px; color: var(--text); }
+.chip-icon { display: inline-flex; color: var(--muted); opacity: .8; }
+.chip-copy:hover .chip-icon { color: var(--text); }
 .meta-line { display: flex; gap: 20px; flex-wrap: wrap; margin: 14px 0 0; font-size: 12px; color: var(--muted); }
 .meta-line .mono { color: var(--muted-2); }
 

@@ -1,9 +1,14 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210111812";
+const BUILD = "20261210112657";
 const app = document.getElementById("app");
-const state = { data: null, q: "", cat: "all", audit: "all" };
+const state = { data: null, q: "", cat: "all", audit: "all", libScroll: 0, fromLibrary: false, section: null };
+/* Состояние каталога (категория, статус, поиск, прокрутка) переживает переход в письмо и обратно, в т.ч. перезагрузку */
+try { Object.assign(state, JSON.parse(sessionStorage.getItem("library-state") || "{}")); } catch { /* нет доступа — не страшно */ }
+const saveLibraryState = () => {
+  try { sessionStorage.setItem("library-state", JSON.stringify({ q: state.q, cat: state.cat, audit: state.audit, libScroll: state.libScroll })); } catch { /* ignore */ }
+};
 
 /* ---------- helpers ---------- */
 function h(tag, attrs, ...children) {
@@ -62,7 +67,22 @@ const auditBadge = (e) => {
   const [label, cls] = AUDIT[auditStatus(e)] || [auditStatus(e), ""];
   return h("span", { class: "badge " + cls, title: "Аудит по макетам Figma" + (e.audit && e.audit.frame ? ": «" + e.audit.frame + "»" : "") }, label);
 };
-const auditLabel = (e) => h("span", { class: "status status-" + auditStatus(e) }, (AUDIT[auditStatus(e)] || [auditStatus(e)])[0]);
+/* Иконки интерфейса (статичные строки, без данных) */
+const ARROW_LEFT = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const COPY_ICON = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.25A1.25 1.25 0 0 0 9.25 2h-5A1.25 1.25 0 0 0 3 3.25v5c0 .69.56 1.25 1.25 1.25h.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+/* ISO 8601 «2026-12-10» → «10 декабря 2026» (без Date — не зависит от часового пояса) */
+const formatDate = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  return m ? Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + " " + m[1] : "";
+};
+/* Статус: «Новое», «Обновлено 10 декабря 2026» (дата — только из meta.updatedAt; нет даты — просто «Обновлено»), «Без изменений» */
+const auditText = (e) => {
+  const st = auditStatus(e);
+  const label = (AUDIT[st] || [st])[0];
+  return st === "updated" && e.updatedAt ? label + " " + formatDate(e.updatedAt) : label;
+};
+const auditLabel = (e) => h("span", { class: "status status-" + auditStatus(e) }, e.updatedAt && auditStatus(e) === "updated" ? h("time", { datetime: e.updatedAt }, auditText(e)) : auditText(e));
 /* Постоянная прямая ссылка на письмо: /emails/<id>/ (страница-переход на карточку, работает при обновлении и пересылке) */
 const directUrl = (id) => new URL("emails/" + encodeURIComponent(id) + "/", location.href.split("#")[0]).href;
 function checkBadge(e) {
@@ -118,6 +138,9 @@ function route() {
     const active = a.dataset.nav === section || (section === "email" && a.dataset.nav === "emails");
     if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if (state.section === "emails") { state.libScroll = window.scrollY; saveLibraryState(); }
+  state.fromLibrary = state.section === "emails" && section === "email";
+  state.section = section === "email" && parts[1] ? "email" : ["tokens", "components", "variables", "checks", "downloads"].includes(section) ? section : "emails";
   app.replaceChildren();
   window.scrollTo(0, 0);
   if (section === "email" && parts[1]) return renderEmail(parts[1], params);
@@ -137,7 +160,7 @@ function matches(e, q) {
 }
 function renderLibrary() {
   const { data } = state;
-  const grid = h("div", { class: "grid" });
+  const groups = h("div", { class: "groups" });
   const count = h("p", { class: "result-count" });
   const buttons = [];
 
@@ -145,7 +168,17 @@ function renderLibrary() {
     const list = data.emails.filter((e) => (state.cat === "all" || e.category === state.cat) && (state.audit === "all" || auditStatus(e) === state.audit) && matches(e, state.q));
     count.textContent = plural(list.length, "письмо", "письма", "писем");
     if (thumbObserver && thumbObserver.disconnect) thumbObserver.disconnect(); // старые карточки больше не нужны
-    grid.replaceChildren(...(list.length ? list.map(card) : [h("div", { class: "empty" }, "Ничего не найдено")]));
+    // Секции по категориям (порядок — registry/categories.ts); пустые скрыты
+    let index = 0;
+    const sections = data.categories.map((c) => {
+      const items = list.filter((e) => e.category === c.key);
+      if (!items.length) return null;
+      return h("section", { class: "group", "aria-labelledby": "group-" + c.key },
+        h("h2", { class: "group-title", id: "group-" + c.key }, c.label, h("span", { class: "group-count" }, items.length)),
+        h("div", { class: "grid" }, items.map((e) => card(e, index++))));
+    }).filter(Boolean);
+    groups.replaceChildren(...(sections.length ? sections : [h("div", { class: "empty" }, "Ничего не найдено")]));
+    saveLibraryState();
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat ? b.dataset.cat === state.cat : b.dataset.audit === state.audit)));
   };
   const navItem = (attrs, label, n, onclick) => {
@@ -175,9 +208,11 @@ function renderLibrary() {
   document.title = "Письма — THE CULTT";
   app.append(
     h("header", { class: "page-head" }, h("h1", null, "Письма"), count),
-    h("div", { class: "library" }, sidebar, grid),
+    h("div", { class: "library" }, sidebar, groups),
   );
   draw();
+  // Возврат из письма: прежняя прокрутка (миниатюры резервируют место — позиция не «плывёт»)
+  if (state.libScroll) requestAnimationFrame(() => window.scrollTo(0, state.libScroll));
 }
 /* Превью-документ: одна композиция для всех писем (серый фон 16:10, письмо по центру с отступом сверху,
    низ обрезан краем). Картинка — статичная миниатюра из сборки (thumbs/*.webp); если её нет — живой iframe. */
@@ -229,15 +264,29 @@ function renderEmail(id, params) {
   document.title = e.name + " — THE CULTT";
   const trigger = cleanTrigger(e.trigger);
 
+  // Назад: если пришли из каталога — шаг назад по истории (каталог восстановит фильтры и прокрутку)
+  const back = h("a", {
+    class: "back", href: "#/",
+    onclick: (ev) => { if (state.fromLibrary && history.length > 1) { ev.preventDefault(); history.back(); } },
+  }, h("span", { class: "back-icon", "aria-hidden": "true", html: ARROW_LEFT }), "Письма");
+
+  // Чипы метаданных: категория (+ подгруппа), id и utm_source — копируются по клику
+  const copyChip = (label, value) => h("button", {
+    type: "button", class: "chip chip-copy", title: "Скопировать " + label, "aria-label": "Скопировать " + label + ": " + value,
+    onclick: async () => { await copyText(value); toast(label + " скопирован"); },
+  }, h("span", { class: "chip-label" }, label), h("span", { class: "chip-value" }, value), h("span", { class: "chip-icon", "aria-hidden": "true", html: COPY_ICON }));
+
   app.append(
-    h("div", { class: "crumbs" }, h("a", { href: "#/" }, "← Письма")),
+    h("nav", { class: "crumbs", "aria-label": "Навигация" }, back),
     h("header", { class: "email-head" },
-      h("div", { class: "eyebrow" }, e.categoryLabel, h("span", { class: "dot", "aria-hidden": "true" }, "·"), auditLabel(e)),
+      h("div", { class: "eyebrow" }, auditLabel(e)),
       h("h1", null, e.name),
       h("p", { class: "lead" }, e.description, trigger ? " Когда отправляется: " + trigger.charAt(0).toLowerCase() + trigger.slice(1) : ""),
-      h("p", { class: "meta-line" },
-        h("span", null, "id ", h("span", { class: "mono" }, e.id)),
-        e.utmSource ? h("span", null, "utm_source ", h("span", { class: "mono" }, e.utmSource)) : null)),
+      h("div", { class: "chips", "aria-label": "Метаданные письма" },
+        h("span", { class: "chip" }, e.categoryLabel),
+        e.group ? h("span", { class: "chip" }, e.group) : null,
+        copyChip("id", e.id),
+        e.utmSource ? copyChip("utm_source", e.utmSource) : null)),
   );
 
   // Входящие: отправитель, тема, прехедер (без технических пояснений)

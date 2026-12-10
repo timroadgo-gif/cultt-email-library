@@ -1,0 +1,41 @@
+{
+  "id": "design-example",
+  "name": "Пример дизайна: АСЦ-346",
+  "description": "Экспериментальная копия письма «АСЦ-346: продавец не забрал лот» в новом визуальном направлении (Figma, консьерж-сервис). Не для отправки.",
+  "category": "playground",
+  "categoryLabel": "Пример дизайна",
+  "status": "draft",
+  "trigger": "Не отправляется: песочница дизайна. Оригинал — sell-asc-template.",
+  "subject": "Статус продажи Chrome Hearts Dagger 30170439",
+  "preheader": "К сожалению, вы не забрали лот",
+  "utmSource": "unisender_service",
+  "source": "emails/playground/Design_Example.tsx",
+  "html": "out/playground/Design_Example.html",
+  "variables": [],
+  "preview": {
+    "subject": "Статус продажи Chrome Hearts Dagger 30170439",
+    "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
+  },
+  "assets": [
+    "https://storage.yandexcloud.net/images-email/logo.png",
+    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+  ],
+  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-5537",
+  "audit": {
+    "status": "unchanged"
+  },
+  "updatedAt": "2026-12-10",
+  "notes": [
+    "Песочница: оригинал sell-asc-template не изменён, production-письма на новые стандарты не переведены.",
+    "Тексты, ссылки, тема и прехедер — дословно из оригинала. Номер заявки, название, цена и фото лота — образцы, как в оригинале.",
+    "Токены и компоненты — playground/tokens.ts и playground/components.tsx; стандарты — docs/design-playground.md.",
+    "Футер — общий production-компонент (новый футер по Figma), отдельной версии у песочницы нет."
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Создан пример дизайна на основе АСЦ-346"
+    }
+  ]
+}

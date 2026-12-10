@@ -27,7 +27,6 @@
   "assets": [
     "https://storage.yandexcloud.net/images-email/Sell_Cancelle_BrandList.jpg",
     "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
-    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
   ],
@@ -47,6 +46,10 @@
   "updatedAt": "2026-12-10",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"
+    },
     {
       "date": "2026-12-10",
       "summary": "Тексты по документу «Заявка отклонена по причине состояния изделия»: тема «Отклонили вашу заявку №…», кнопка «Заполнить заявку»"

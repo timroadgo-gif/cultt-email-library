@@ -18,7 +18,6 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
-    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
   ],
@@ -39,6 +38,10 @@
     "Имя «Анна», адрес почты и ссылка «ССЫЛКА» захардкожены как образец — не переменные."
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"
+    },
     {
       "date": "2026-12-10",
       "summary": "Приведено к макету Figma «Восстановление пароля»"

@@ -1,9 +1,9 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210120821";
+const BUILD = "20261210150630";
 const app = document.getElementById("app");
-const state = { data: null, q: "", cat: "all", audit: "all", libScroll: 0, fromLibrary: false, section: null };
+const state = { data: null, playground: [], q: "", cat: "all", audit: "all", libScroll: 0, fromLibrary: false, section: null };
 /* Состояние каталога (категория, статус, поиск, прокрутка) переживает переход в письмо и обратно, в т.ч. перезагрузку */
 try { Object.assign(state, JSON.parse(sessionStorage.getItem("library-state") || "{}")); } catch { /* нет доступа — не страшно */ }
 const saveLibraryState = () => {
@@ -136,10 +136,15 @@ function setParams(id, params) {
 }
 function route() {
   if (!state.data) return;
+  // #/playground — пункт «Пример дизайна»: открывает письмо песочницы по его постоянному адресу #/email/<id>
+  if (parseHash().parts[0] === "playground" && state.playground.length) {
+    history.replaceState(null, "", "#/email/" + encodeURIComponent(state.playground[0].id));
+  }
   const { parts, params } = parseHash();
   const section = parts[0] || "emails";
   document.querySelectorAll("[data-nav]").forEach((a) => {
-    const active = a.dataset.nav === section || (section === "email" && a.dataset.nav === "emails");
+    const current = section === "email" && parts[1] ? findEmail(parts[1]) : null;
+    const active = a.dataset.nav === section || (current && a.dataset.nav === (current.experimental ? "playground" : "emails"));
     if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   if (state.section === "emails") { state.libScroll = window.scrollY; saveLibraryState(); }
@@ -258,9 +263,13 @@ function card(e, index) {
 /* Публичная страница письма: заголовок, входящие, превью. Технические вкладки (HTML, текст, переменные, проверки,
    паспорт) — режим разработчика: #/email/<id>?dev=1 (в интерфейсе не показывается). */
 const cleanTrigger = (t) => (t && !/^Не определён/i.test(t) ? t.replace(/\s*\([^)]*\)/g, "").replace(/\s+\./g, ".").trim() : "");
+/** Письмо по id: каталог + песочница «Пример дизайна» (её нет в каталоге, но открывается по ссылке) */
+function findEmail(id) {
+  return state.data.emails.find((x) => x.id === id) || state.playground.find((x) => x.id === id) || null;
+}
 function renderEmail(id, params) {
   if (params.get("dev") === "1") return renderEmailDev(id, params);
-  const e = state.data.emails.find((x) => x.id === id);
+  const e = findEmail(id);
   if (!e) {
     app.append(h("h1", null, "Письмо не найдено"), h("p", null, h("a", { href: "#/" }, "Все письма")));
     return;
@@ -280,12 +289,17 @@ function renderEmail(id, params) {
     onclick: async () => { await copyText(value); toast(label + " скопирован"); },
   }, h("span", { class: "chip-label" }, label), h("span", { class: "chip-value" }, value), h("span", { class: "chip-icon", "aria-hidden": "true", html: COPY_ICON }));
 
+  const base = e.basedOn ? findEmail(e.basedOn) : null;
   app.append(
     h("nav", { class: "crumbs", "aria-label": "Навигация" }, back),
     h("header", { class: "email-head" },
-      h("div", { class: "eyebrow" }, auditLabel(e)),
+      h("div", { class: "eyebrow" }, e.experimental ? h("span", { class: "status status-experimental" }, "Эксперимент · не для отправки") : auditLabel(e)),
       h("h1", null, e.name),
-      h("p", { class: "lead" }, e.description, trigger ? " Когда отправляется: " + trigger.charAt(0).toLowerCase() + trigger.slice(1) : ""),
+      e.experimental
+        ? h("p", { class: "lead" }, "Песочница нового визуального направления. Тексты и ссылки — как в оригинале",
+            base ? [" «", h("a", { href: "#/email/" + base.id }, base.name), "»"] : null,
+            "; оригинал не изменён. Письма нет в каталоге и ZIP-пакетах.")
+        : h("p", { class: "lead" }, e.description, trigger ? " Когда отправляется: " + trigger.charAt(0).toLowerCase() + trigger.slice(1) : ""),
       h("div", { class: "chips", "aria-label": "Метаданные письма" },
         h("span", { class: "chip" }, e.categoryLabel),
         e.group ? h("span", { class: "chip" }, e.group) : null,
@@ -340,7 +354,7 @@ function renderEmail(id, params) {
 }
 
 function renderEmailDev(id, params) {
-  const e = state.data.emails.find((x) => x.id === id);
+  const e = findEmail(id);
   if (!e) {
     app.append(h("h1", null, "Письмо не найдено"), h("p", null, h("a", { href: "#/" }, "← к библиотеке")));
     return;
@@ -672,6 +686,11 @@ fetch("version.json", { cache: "no-store" }).then((r) => r.json()).then((v) => {
 fetch("data/library.json?v=" + BUILD, { cache: "no-cache" })
   .then((r) => r.json())
   .then((data) => {
+    // Песочница «Пример дизайна» живёт отдельно от каталога: не в списке, не в фильтрах, не в счётчиках
+    state.playground = data.emails.filter((e) => e.experimental);
+    data.emails = data.emails.filter((e) => !e.experimental);
+    data.categories = data.categories.filter((c) => !c.experimental);
+    if (!state.playground.length) document.querySelector('[data-nav="playground"]')?.remove();
     state.data = data;
     document.getElementById("footer").textContent = "THE CULTT · сборка " + data.build;
     route();

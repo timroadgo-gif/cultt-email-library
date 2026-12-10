@@ -42,7 +42,6 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
-    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
   ],
@@ -64,6 +63,10 @@
     "Не используется (решение 10.12.2026): общий отказ заменён тремя письмами с причиной — sell-cancelled-selections, sell-cancelled-brand-list, sell-cancelled-condition-lot."
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"
+    },
     {
       "date": "2026-12-10",
       "summary": "Приведено к макету Figma «Письмо №2.1 (Заявка отклонена менеджером)»"

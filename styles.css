@@ -231,3 +231,6 @@ dl.kv dd { margin: 0; word-break: break-word; }
 
 /* Письмо со статусом legacy: оставлено в библиотеке, но не используется */
 .legacy { color: var(--muted); }
+
+/* Песочница «Пример дизайна» */
+.status-experimental { color: var(--accent); }

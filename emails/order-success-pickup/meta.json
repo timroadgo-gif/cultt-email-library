@@ -26,7 +26,6 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
-    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://storage.yandexcloud.net/images-email/success.jpg",
     "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
@@ -47,9 +46,13 @@
       "Фраза «Мы отправим ваш заказ в течение 48 часов» перенесена из макета как есть — для самовывоза её смысл стоит подтвердить."
     ]
   },
-  "updatedAt": null,
+  "updatedAt": "2026-12-10",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"
+    },
     {
       "date": "2026-12-10",
       "summary": "Свёрстано по макету Figma «Самовывоз»"

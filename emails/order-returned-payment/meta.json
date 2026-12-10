@@ -17,7 +17,6 @@
     "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
   },
   "assets": [
-    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
   ],
@@ -29,7 +28,12 @@
       "В предоставленных досках Figma макета этого письма нет — оставлено без изменений (каркас v1)."
     ]
   },
-  "updatedAt": null,
+  "updatedAt": "2026-12-10",
   "notes": [],
-  "changelog": []
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"
+    }
+  ]
 }

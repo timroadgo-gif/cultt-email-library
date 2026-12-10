@@ -26,7 +26,6 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
-    "https://storage.yandexcloud.net/images-email/footer-text.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://storage.yandexcloud.net/images-email/map.jpg",
     "https://storage.yandexcloud.net/images-email/success.jpg",
@@ -52,6 +51,10 @@
     "В тексте телефон +7 499 992 80 47 отличается от телефона в футере (+7 499 653-89-57) — проверить актуальность."
   ],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"
+    },
     {
       "date": "2026-12-10",
       "summary": "Приведено к макету Figma «В Офисе»"

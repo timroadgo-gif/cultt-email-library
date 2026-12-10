@@ -18,7 +18,10 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/logo.png",
-    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg"
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-phone-v1.png",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-store-badge-v1.png",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/logo-wordmark-v1.png",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/telegram-v1.png"
   ],
   "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-5537",
   "audit": {
@@ -31,13 +34,16 @@
       "Прехедер в макете «Средства вернуться…» — опечатка исправлена на «вернутся». Название фрейма в макете — «Возврт:док принят».",
       "Футер консьерж-рассылки реализован без мокапа iPhone, бейджа App Store (вместо него текстовая кнопка) и декоративного логотипа внизу — ассетов нет.",
       "Не определены адреса: «Культ сумок» (Telegram), App Store, «здесь» (отписка) — #pending:*.",
-      "Система отправки не подтверждена: utm_source amo_service выбран условно.",
-      "Телефон в футере макета +7 499 992 80 47 отличается от футера остальных писем (+7 499 653-89-57)."
+      "Система отправки не подтверждена: utm_source amo_service выбран условно."
     ]
   },
   "updatedAt": "2026-12-10",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Футер воспроизведён по Figma 1:1 (0-5619): на всю ширину, Arial, оригинальные ассеты (иконки Telegram, бейдж App Store, макет iPhone, логотип), телефон +7 499 992 80 47"
+    },
     {
       "date": "2026-12-10",
       "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"

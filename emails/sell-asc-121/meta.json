@@ -18,8 +18,11 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/logo.png",
-    "https://storage.yandexcloud.net/images-email/telegram-icon.jpg",
-    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg"
+    "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-phone-v1.png",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-store-badge-v1.png",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/logo-wordmark-v1.png",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/telegram-v1.png"
   ],
   "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-4743",
   "audit": {
@@ -39,6 +42,10 @@
   "updatedAt": "2026-12-10",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-10",
+      "summary": "Футер воспроизведён по Figma 1:1 (0-5619): на всю ширину, Arial, оригинальные ассеты (иконки Telegram, бейдж App Store, макет iPhone, логотип), телефон +7 499 992 80 47"
+    },
     {
       "date": "2026-12-10",
       "summary": "Новый общий футер по Figma (node 0-5547): Telegram-каналы, блок приложения, обновлённые копирайт и отписка"

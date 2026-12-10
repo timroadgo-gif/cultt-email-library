@@ -4,7 +4,7 @@
   "description": "Продавцу: общий отказ с перечнем возможных причин.",
   "category": "sell",
   "categoryLabel": "Продажа лотов",
-  "status": "production",
+  "status": "legacy",
   "trigger": "Не определён по доступным источникам (см. audit.open)",
   "subject": "Статус продажи {{lead.cf.904323}} {{lead.cf.904325}} №{{lead.id}}",
   "preheader": "К сожалению, ваша заявка отклонена",
@@ -60,7 +60,9 @@
     ]
   },
   "updatedAt": "2026-12-10",
-  "notes": [],
+  "notes": [
+    "Не используется (решение 10.12.2026): общий отказ заменён тремя письмами с причиной — sell-cancelled-selections, sell-cancelled-brand-list, sell-cancelled-condition-lot."
+  ],
   "changelog": [
     {
       "date": "2026-12-10",

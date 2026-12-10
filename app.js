@@ -1,7 +1,7 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261210114219";
+const BUILD = "20261210120821";
 const app = document.getElementById("app");
 const state = { data: null, q: "", cat: "all", audit: "all", libScroll: 0, fromLibrary: false, section: null };
 /* Состояние каталога (категория, статус, поиск, прокрутка) переживает переход в письмо и обратно, в т.ч. перезагрузку */
@@ -82,7 +82,11 @@ const auditText = (e) => {
   const label = (AUDIT[st] || [st])[0];
   return st === "updated" && e.updatedAt ? label + " " + formatDate(e.updatedAt) : label;
 };
-const auditLabel = (e) => h("span", { class: "status status-" + auditStatus(e) }, e.updatedAt && auditStatus(e) === "updated" ? h("time", { datetime: e.updatedAt }, auditText(e)) : auditText(e));
+const auditLabel = (e) => {
+  const label = h("span", { class: "status status-" + auditStatus(e) }, e.updatedAt && auditStatus(e) === "updated" ? h("time", { datetime: e.updatedAt }, auditText(e)) : auditText(e));
+  // meta.status = legacy — письмо оставлено в библиотеке, но не используется
+  return e.status === "legacy" ? [label, h("span", { class: "dot", "aria-hidden": "true" }, "·"), h("span", { class: "legacy" }, "Не используется")] : label;
+};
 /* Постоянная прямая ссылка на письмо: /emails/<id>/ (страница-переход на карточку, работает при обновлении и пересылке) */
 const directUrl = (id) => new URL("emails/" + encodeURIComponent(id) + "/", location.href.split("#")[0]).href;
 function checkBadge(e) {

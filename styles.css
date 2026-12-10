@@ -228,3 +228,6 @@ dl.kv dd { margin: 0; word-break: break-word; }
   .dl { flex-direction: column; align-items: flex-start; gap: 12px; }
   .stage { padding: 16px 8px; border-radius: 12px; justify-content: center; overflow-x: hidden; }
 }
+
+/* Письмо со статусом legacy: оставлено в библиотеке, но не используется */
+.legacy { color: var(--muted); }

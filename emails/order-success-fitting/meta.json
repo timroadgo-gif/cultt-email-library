@@ -25,7 +25,6 @@
     "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
   },
   "assets": [
-    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://storage.yandexcloud.net/images-email/success.jpg",
     "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg",
@@ -48,9 +47,13 @@
       "В макете статус оплаты «Оплачено», хотя оплата при примерке — у курьера; образец в чеке стоит уточнить."
     ]
   },
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "summary": "Убран баннер подписки на гайд по уходу за сумками (над футером): контент переходит к футеру без пустого места"
+    },
     {
       "date": "2026-12-10",
       "summary": "Футер воспроизведён по Figma 1:1 (0-5619): на всю ширину, Arial, оригинальные ассеты (иконки Telegram, бейдж App Store, макет iPhone, логотип), телефон +7 499 992 80 47"

@@ -26,7 +26,6 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/Sell_Cancelled_Selections.jpg",
-    "https://storage.yandexcloud.net/images-email/banner-subscribe.jpg",
     "https://storage.yandexcloud.net/images-email/logo.png",
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-phone-v1.png",
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-store-badge-v1.png",
@@ -48,9 +47,13 @@
       "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
     ]
   },
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "summary": "Убран баннер подписки на гайд по уходу за сумками (над футером): контент переходит к футеру без пустого места"
+    },
     {
       "date": "2026-12-10",
       "summary": "Футер воспроизведён по Figma 1:1 (0-5619): на всю ширину, Arial, оригинальные ассеты (иконки Telegram, бейдж App Store, макет iPhone, логотип), телефон +7 499 992 80 47"

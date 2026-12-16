@@ -1,13 +1,13 @@
 /* THE CULTT — библиотека писем. Без зависимостей. Данные: data/library.json (генерируется npm run build). */
 "use strict";
 
-const BUILD = "20261211133328";
+const BUILD = "20261216150202";
 const app = document.getElementById("app");
-const state = { data: null, playground: [], q: "", cat: "all", audit: "all", libScroll: 0, fromLibrary: false, section: null };
+const state = { data: null, playground: [], q: "", cat: "all", audit: "all", usage: "active", libScroll: 0, fromLibrary: false, section: null };
 /* Состояние каталога (категория, статус, поиск, прокрутка) переживает переход в письмо и обратно, в т.ч. перезагрузку */
 try { Object.assign(state, JSON.parse(sessionStorage.getItem("library-state") || "{}")); } catch { /* нет доступа — не страшно */ }
 const saveLibraryState = () => {
-  try { sessionStorage.setItem("library-state", JSON.stringify({ q: state.q, cat: state.cat, audit: state.audit, libScroll: state.libScroll })); } catch { /* ignore */ }
+  try { sessionStorage.setItem("library-state", JSON.stringify({ q: state.q, cat: state.cat, audit: state.audit, usage: state.usage, libScroll: state.libScroll })); } catch { /* ignore */ }
 };
 
 /* ---------- helpers ---------- */
@@ -173,8 +173,19 @@ function renderLibrary() {
   const count = h("p", { class: "result-count" });
   const buttons = [];
 
+  // Письма с meta.status = legacy вынесены в отдельный блок «Не используется»: в категориях и статусах их нет
+  const isLegacy = (e) => e.status === "legacy";
+  const active = data.emails.filter((e) => !isLegacy(e));
+  const legacy = data.emails.filter(isLegacy);
+  if (state.usage !== "legacy" || !legacy.length) state.usage = "active";
+  const title = h("h1");
+
   const draw = () => {
-    const list = data.emails.filter((e) => (state.cat === "all" || e.category === state.cat) && (state.audit === "all" || auditStatus(e) === state.audit) && matches(e, state.q));
+    const inLegacy = state.usage === "legacy";
+    const list = inLegacy
+      ? legacy.filter((e) => matches(e, state.q))
+      : active.filter((e) => (state.cat === "all" || e.category === state.cat) && (state.audit === "all" || auditStatus(e) === state.audit) && matches(e, state.q));
+    title.textContent = inLegacy ? "Не используется" : "Письма";
     count.textContent = plural(list.length, "письмо", "письма", "писем");
     if (thumbObserver && thumbObserver.disconnect) thumbObserver.disconnect(); // старые карточки больше не нужны
     // Секции по категориям (порядок — registry/categories.ts); пустые скрыты
@@ -186,20 +197,33 @@ function renderLibrary() {
         h("h2", { class: "group-title", id: "group-" + c.key }, c.label, h("span", { class: "group-count" }, items.length)),
         h("div", { class: "grid" }, items.map((e) => card(e, index++))));
     }).filter(Boolean);
-    groups.replaceChildren(...(sections.length ? sections : [h("div", { class: "empty" }, "Ничего не найдено")]));
+    if (inLegacy && sections.length) {
+      sections.unshift(h("p", { class: "legacy-note" }, "Письма оставлены в библиотеке для истории и сейчас не отправляются. Их нет в разделах «Категории» и «Статус» и в архивах «Новые письма» и «Новые и обновлённые»."));
+    }
+    // Поиск по активным письмам ничего не нашёл, но есть совпадения среди неиспользуемых — подсказываем
+    const legacyHits = !inLegacy && state.q ? legacy.filter((e) => matches(e, state.q)).length : 0;
+    const hint = legacyHits ? h("button", { type: "button", class: "link-button", onclick: () => { state.usage = "legacy"; draw(); window.scrollTo(0, 0); } }, "Ещё " + plural(legacyHits, "совпадение", "совпадения", "совпадений") + " в «Не используется»") : null;
+    groups.replaceChildren(...(sections.length ? sections : [h("div", { class: "empty" }, "Ничего не найдено", hint ? h("br") : null, hint)]), ...(sections.length && hint ? [h("div", { class: "legacy-hint" }, hint)] : []));
     saveLibraryState();
-    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat ? b.dataset.cat === state.cat : b.dataset.audit === state.audit)));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(
+      b.dataset.usage ? inLegacy : !inLegacy && (b.dataset.cat ? b.dataset.cat === state.cat : b.dataset.audit === state.audit))));
   };
   const navItem = (attrs, label, n, onclick) => {
-    const b = h("button", { type: "button", ...attrs, onclick: () => { onclick(); draw(); } }, h("span", null, label), h("span", { class: "count" }, n));
+    const b = h("button", { type: "button", ...attrs, onclick: () => {
+      const before = state.usage;
+      onclick(); draw();
+      if (state.usage !== before) window.scrollTo(0, 0); // другой блок — другой список, начинаем сверху
+    } }, h("span", null, label), h("span", { class: "count" }, n));
     buttons.push(b);
     return b;
   };
 
-  const cats = [{ key: "all", label: "Все письма", count: data.emails.length }, ...data.categories];
+  const cats = [{ key: "all", label: "Все письма", count: active.length },
+    ...data.categories.map((c) => ({ ...c, count: active.filter((e) => e.category === c.key).length })).filter((c) => c.count)];
   const statuses = [["all", "Все"], ...Object.entries(AUDIT).map(([k, [label]]) => [k, label])]
-    .map(([key, label]) => [key, label, key === "all" ? data.emails.length : data.emails.filter((e) => auditStatus(e) === key).length])
+    .map(([key, label]) => [key, label, key === "all" ? active.length : active.filter((e) => auditStatus(e) === key).length])
     .filter(([key, , n]) => key === "all" || n);
+  if (state.cat !== "all" && !cats.some((c) => c.key === state.cat)) state.cat = "all";
 
   const sidebar = h("aside", { class: "sidebar" },
     h("input", {
@@ -208,15 +232,18 @@ function renderLibrary() {
     }),
     h("nav", { class: "side-group", "aria-label": "Категории" },
       h("div", { class: "side-title" }, "Категории"),
-      cats.map((c) => navItem({ "data-cat": c.key }, c.label, c.count, () => { state.cat = c.key; }))),
+      cats.map((c) => navItem({ "data-cat": c.key }, c.label, c.count, () => { state.usage = "active"; state.cat = c.key; }))),
     h("nav", { class: "side-group", "aria-label": "Статус" },
       h("div", { class: "side-title" }, "Статус"),
-      statuses.map(([key, label, n]) => navItem({ "data-audit": key }, label, n, () => { state.audit = key; }))),
+      statuses.map(([key, label, n]) => navItem({ "data-audit": key }, label, n, () => { state.usage = "active"; state.audit = key; }))),
+    legacy.length ? h("nav", { class: "side-group side-group-legacy", "aria-label": "Архив" },
+      h("div", { class: "side-title" }, "Архив"),
+      navItem({ "data-usage": "legacy" }, "Не используется", legacy.length, () => { state.usage = "legacy"; })) : null,
   );
 
   document.title = "Письма — THE CULTT";
   app.append(
-    h("header", { class: "page-head" }, h("h1", null, "Письма"), count),
+    h("header", { class: "page-head" }, title, count),
     h("div", { class: "library" }, sidebar, groups),
   );
   draw();

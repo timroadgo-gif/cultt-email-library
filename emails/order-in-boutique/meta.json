@@ -26,13 +26,13 @@
   },
   "assets": [
     "https://storage.yandexcloud.net/images-email/logo.png",
-    "https://storage.yandexcloud.net/images-email/map.jpg",
     "https://storage.yandexcloud.net/images-email/success.jpg",
     "https://storage.yandexcloud.net/prod-cultt-card/85745/DuPtS3Of0x75ISqS2kU8XcgTCMDk5ooH0yDtDAFS.jpg",
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-phone-v1.png",
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/app-store-badge-v1.png",
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/logo-wordmark-v1.png",
-    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/telegram-v1.png"
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/telegram-v1.png",
+    "https://timroadgo-gif.github.io/cultt-email-library/assets/maps/boutique-map-v1.jpg"
   ],
   "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-666",
   "audit": {
@@ -44,14 +44,18 @@
       "Добавлен блок деталей заказа (товар, суммы, получатель, доставка, оплата), как в макете"
     ],
     "open": [
-      "Карта (IMAGES.map) — та же картинка, что в письме про офис: метка «Петровский бульвар, 5с1», а бутик на 1с1. Так и в макете; нужна отдельная карта для бутика.",
+      "Карта бутика (IMAGES.boutiqueMap) хостится на сайте библиотеки — до боевой отправки залить в бакет images-email (assets/maps/README.md).",
       "Чек — захардкоженный образец (товар, суммы, получатель, адрес), переменные не определены.",
       "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
     ]
   },
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-17",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "summary": "Новая карта бутика: Петровский бульвар, 1с1 (вместо общей карты с меткой «5с1»)"
+    },
     {
       "date": "2026-12-11",
       "summary": "Убран баннер подписки на гайд по уходу за сумками (над футером): контент переходит к футеру без пустого места"

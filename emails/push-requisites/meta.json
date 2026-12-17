@@ -2,15 +2,15 @@
   "id": "push-requisites",
   "name": "Запрос реквизитов для выплаты",
   "description": "Продавцу: выплата готова, нужно заполнить или исправить реквизиты в личном кабинете.",
-  "category": "common",
-  "categoryLabel": "Аккаунт и сервис",
+  "category": "sell",
+  "categoryLabel": "Продажа лотов",
   "status": "production",
   "trigger": "Не определён по доступным источникам (см. audit.open)",
   "subject": "Выплата за лот по заявке №{{lead.id}}",
   "preheader": "Куда отправить? Пожалуйста, укажите реквизиты",
   "utmSource": "amo_service",
-  "source": "emails/common/Push_Requisites.tsx",
-  "html": "out/common/Push_Requisites.html",
+  "source": "emails/sell/Push_Requisites.tsx",
+  "html": "out/sell/Push_Requisites.html",
   "variables": [
     {
       "tag": "{{lead.cf.904323}}",
@@ -62,7 +62,9 @@
     ]
   },
   "updatedAt": "2026-12-17",
-  "notes": [],
+  "notes": [
+    "Категория «Продажа лотов» (была «Аккаунт и сервис») — решение 17.12.2026, таблица «Review писем». Письмо не менялось."
+  ],
   "changelog": [
     {
       "date": "2026-12-17",

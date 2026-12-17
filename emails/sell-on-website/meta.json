@@ -6,8 +6,8 @@
   "categoryLabel": "Продажа лотов",
   "status": "production",
   "trigger": "Не определён по доступным источникам (см. audit.open)",
-  "subject": "Статус продажи {{lead.cf.904323}} {{lead.cf.904325}} №{{lead.id}}",
-  "preheader": "Ваш товар уже на сайте THE CULTT",
+  "subject": "Статус продажи {{lead.cf.904323}} {{lead.cf.904325}}",
+  "preheader": "Ваш лот уже опубликован",
   "utmSource": "amo_service",
   "source": "emails/sell/Sell_On_Website.tsx",
   "html": "out/sell/Sell_On_Website.html",
@@ -37,7 +37,7 @@
     }
   ],
   "preview": {
-    "subject": "Статус продажи Chrome Hearts Dagger №30170439",
+    "subject": "Статус продажи Chrome Hearts Dagger",
     "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
   },
   "assets": [
@@ -47,14 +47,13 @@
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/logo-wordmark-v1.png",
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/telegram-v1.png"
   ],
-  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-2317",
+  "figma": "https://www.figma.com/design/VHsF9oQk2DtcpGZXHkpSNp/Работа?node-id=934-4536",
   "audit": {
     "status": "updated",
     "frame": "Письмо №6 (На сайте)",
     "changes": [
-      "Каркас v2: баннер подписки на гайд, копирайт «2025», строка «Отписаться от рассылки можно по ссылке.»",
-      "«Ваш товар …» в прехедере, подзаголовке и первой фразе — как в макете",
-      "Текст — по документу «Заявка отклонена по причине состояния изделия» (раздел «Комментарии по Figma», пометка «поправил»)"
+      "Ревью статусов продажи (Figma «Работа», 934-4536): тема, прехедер, заголовок «Статус продажи {бренд} {модель}: {статус}» + строка «Номер заявки: …», текст — как в макете",
+      "«личном кабинете» — ссылка на thecultt.com/cabinet/setting (сохранена по комментарию таблицы «Review писем»; в макете ссылка не показана)"
     ],
     "open": [
       "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
@@ -63,6 +62,14 @@
   "updatedAt": "2026-12-17",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "summary": "Плашка над футером по ревью Figma (934-4536): «Отслеживайте статусы заказов и продаж, сохраняйте избранные лоты и редактируйте профиль — все это в личном кабинете.», обычное начертание"
+    },
+    {
+      "date": "2026-12-17",
+      "summary": "Тексты по ревью Figma: тема «Статус продажи …», прехедер «Ваш лот уже опубликован», заголовок со статусом и номером заявки, текст про реквизиты; ссылка на личный кабинет сохранена"
+    },
     {
       "date": "2026-12-17",
       "summary": "«личном кабинете» — ссылка на thecultt.com/cabinet/setting (по комментарию в таблице «Review писем»); переносы строк без висячих предлогов и тире"

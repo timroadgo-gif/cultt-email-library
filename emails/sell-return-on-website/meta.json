@@ -6,8 +6,8 @@
   "categoryLabel": "Продажа лотов",
   "status": "production",
   "trigger": "Не определён по доступным источникам (см. audit.open)",
-  "subject": "Статус продажи {{lead.cf.904323}} {{lead.cf.904325}} №{{lead.id}}",
-  "preheader": "Ваш товар вернулся с примерки на сайт",
+  "subject": "Лот {{lead.cf.904323}} {{lead.cf.904325}} вернулся в продажу",
+  "preheader": "Опубликовали ваш аксессуар снова",
   "utmSource": "amo_service",
   "source": "emails/sell/Sell_Return_On_Website.tsx",
   "html": "out/sell/Sell_Return_On_Website.html",
@@ -37,7 +37,7 @@
     }
   ],
   "preview": {
-    "subject": "Статус продажи Chrome Hearts Dagger №30170439",
+    "subject": "Лот Chrome Hearts Dagger вернулся в продажу",
     "note": "Превью подставляет sample из словаря переменных; остальное в письме — захардкоженные образцы"
   },
   "assets": [
@@ -47,14 +47,12 @@
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/logo-wordmark-v1.png",
     "https://timroadgo-gif.github.io/cultt-email-library/assets/footer/telegram-v1.png"
   ],
-  "figma": "https://www.figma.com/design/YeejCWmnGSofrquzOBjITV/Untitled?node-id=0-2317",
+  "figma": "https://www.figma.com/design/VHsF9oQk2DtcpGZXHkpSNp/Работа?node-id=934-4536",
   "audit": {
     "status": "updated",
     "frame": "Письмо №8 (На сайте после примерки)",
     "changes": [
-      "Каркас v2: баннер подписки на гайд, копирайт «2025», строка «Отписаться от рассылки можно по ссылке.»",
-      "«товар» вместо «лот» в прехедере, подзаголовке и тексте — как в макете",
-      "Текст — по документу «Заявка отклонена по причине состояния изделия» (раздел «Комментарии по Figma», пометка «поправил»)"
+      "Ревью статусов продажи (Figma «Работа», 934-4536): тема, прехедер, заголовок «Статус продажи {бренд} {модель}: {статус}» + строка «Номер заявки: …», текст — как в макете"
     ],
     "open": [
       "Адрес ссылки «Отписаться» не определён (#pending:unsubscribe)."
@@ -63,6 +61,14 @@
   "updatedAt": "2026-12-17",
   "notes": [],
   "changelog": [
+    {
+      "date": "2026-12-17",
+      "summary": "Плашка над футером по ревью Figma (934-4536): «Отслеживайте статусы заказов и продаж, сохраняйте избранные лоты и редактируйте профиль — все это в личном кабинете.», обычное начертание"
+    },
+    {
+      "date": "2026-12-17",
+      "summary": "Тексты по ревью Figma: тема «Лот … вернулся в продажу», прехедер, заголовок со статусом и номером заявки, короткий текст"
+    },
     {
       "date": "2026-12-17",
       "summary": "Телефон в футере: +7 499 653-89-57 (вместо +7 499 992 80 47)"

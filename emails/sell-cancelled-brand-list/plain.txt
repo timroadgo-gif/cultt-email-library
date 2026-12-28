@@ -9,6 +9,9 @@ https://thecultt.com
 Продать https://thecultt.com/sell-create?utm_source=amo_service
 
 
+Статус продажи {{lead.cf.904323}} {{lead.cf.904325}} №{{lead.id}}
+
+
 К сожалению, мы отклонили вашу заявку на продажу: лот не подходит бренд-листу THE CULTT.
 
 Но мы всегда рады рассмотреть другие ваши сумки и аксессуары, соответствующие нашему списку брендов https://thecultt.com/sell/brands. Вы знаете, что делать.
